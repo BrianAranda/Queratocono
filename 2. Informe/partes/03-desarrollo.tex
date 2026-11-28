@@ -47,6 +47,8 @@
         \end{longtblr}
         \endgroup
 
+        Además, por medio del programador Gonzalo Pozzo se contactó a Roberto Albertazzi, expresidente de la Sociedad Internacional de Queratocono. Con él se mantuvo una reunión sobre la posibilidad de obtener estudios para validar el modelo. A partir de esa reunión, la solicitud de los estudios se encuentra en trámite legal.
+
         Estos contactos constituyen el punto de partida para conformar el lote de muestras locales anonimizadas previsto en la propuesta metodológica. Si las muestras se obtienen durante el PFI, se utilizarán para una primera evaluación del modelo con datos de la región; su uso para una validación clínica formal corresponde a la proyección del producto (ver sección Alcance y limitaciones).
 
     \phantomsection
@@ -203,7 +205,7 @@
             \label{fig:esquema_particion}
         \end{figure}
 
-        El desbalance (61\,\% de ojos normales y 39\,\% con queratocono) se compensó ponderando la pérdida: la entropía cruzada binaria (BCE\footnote{Por sus siglas en inglés, \textit{Binary Cross-Entropy}: entropía cruzada binaria.}) de las redes da a la clase positiva un peso igual al cociente entre ojos normales y con queratocono de cada ronda, alrededor de 1,6, y los clasificadores clásicos usan el ajuste equivalente. La evaluación, en cambio, se hizo sobre un subconjunto balanceado, con toda la clase minoritaria y un sorteo de igual cantidad de la otra, para que la clase mayoritaria no infle los aciertos: 172 ojos OOF y 46 de test. Además, los ojos izquierdos (OS\footnote{Del latín \textit{oculus sinister} y \textit{oculus dexter}: ojo izquierdo y ojo derecho.}) se espejaron para que tengan la orientación de los derechos (OD).
+        El desbalance (61\,\% de ojos normales y 39\,\% con queratocono) se compensó ponderando la pérdida: la entropía cruzada binaria (BCE\footnote{Por sus siglas en inglés, \textit{Binary Cross-Entropy}: entropía cruzada binaria.}) de las redes asigna a la clase positiva un peso igual al cociente entre ojos normales y con queratocono de cada ronda, alrededor de 1,6, y los clasificadores clásicos usan el ajuste equivalente. La evaluación, en cambio, se hizo sobre un subconjunto balanceado, con toda la clase minoritaria y un sorteo de igual cantidad de la otra, para que la clase mayoritaria no infle los aciertos: 172 ojos OOF y 46 de test. Además, los ojos izquierdos (OS\footnote{Del latín \textit{oculus sinister} y \textit{oculus dexter}: ojo izquierdo y ojo derecho.}) se espejaron para que tengan la orientación de los derechos (OD).
 
         \subsubsection*{Eliminación de las marcas de lateralidad}
 
@@ -418,4 +420,4 @@
 
         Las limitaciones son el 20\,\% de los pacientes, un test con 23 queratoconos, una sola corrida por experimento y una revisión de Grad-CAM cualitativa de cuatro ojos. Los próximos pasos son repetir la comparación con todos los datos, implementar la fusión conjunta, informar el desempeño por sexo, como recomendó el EDA, evaluar el enmascarado fuera de la córnea y de los valores impresos, y medir el desempeño con los estudios locales cuando se obtengan.
 
-        En paralelo se armó una demostración web, para computadoras y celulares, con el flujo previsto: el usuario carga el PDF del estudio y ve la probabilidad de queratocono de cada mapa y de la fusión, el mapa de calor de Grad-CAM y una reconstrucción 3D de la córnea. Por ahora los resultados son ilustrativos, y la inferencia real se hará con el \textit{pipeline} de ResNet50. Los estudios de ejemplo son de un \Pentacam{} y el modelo se entrena con el \Orbscan{}, así que hay un mapeo de los colores usamos por los mapas de calor dados por el primero.
+        En paralelo se armó una demostración web, para computadoras y celulares, con el flujo previsto: el usuario carga el PDF del estudio y ve la probabilidad de queratocono de cada mapa y de la fusión, el mapa de calor de Grad-CAM y una reconstrucción 3D de la córnea. Por ahora los resultados son ilustrativos, y la inferencia real se hará con el \textit{pipeline} de ResNet50. Los estudios de ejemplo son de un \Pentacam{} y el modelo se entrena con el \Orbscan{}, así que hace falta una correspondencia entre las escalas de colores de los mapas de ambos equipos.

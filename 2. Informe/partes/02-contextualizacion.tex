@@ -4,17 +4,17 @@
 
     \subsection*{El desafío del diagnóstico temprano}
     
-        El queratocono, enfermedad que deforma progresivamente la córnea, presenta la dificultad de que sus manifestaciones iniciales son sutiles y pueden confundirse con miopía o astigmatismo común. Esta interpretación está condicionada por la experiencia del profesional, lo que aumenta la probabilidad de errores. Sucede especialmente en etapas subclínicas donde la patología se manifiesta de forma discreta y no resulta evidente en una revisión superficial del estudio.
+        El queratocono es una enfermedad que deforma progresivamente la córnea. Presenta la dificultad de que sus manifestaciones iniciales son sutiles y pueden confundirse con miopía o astigmatismo común. Esta interpretación está condicionada por la experiencia del profesional de oftalmología, lo que aumenta la probabilidad de errores. Sucede especialmente en etapas subclínicas donde la patología se manifiesta de forma discreta y no resulta evidente en una revisión superficial del estudio.
     
-        Esta situación se ve agravada por la rápida aparición y avance de la enfermedad en edades tempranas de los pacientes, lo que representa un punto crítico en cuanto al tiempo de diagnóstico y tratamiento. La demora en la detección puede derivar en una progresión irreversible del daño corneal, llegando en estadios medios y avanzados a necesitar intervención quirúrgica para no perder la visión \cite{deteccion_temprana}.
+        Esta situación se ve agravada por la rápida aparición y avance de la enfermedad en edades tempranas de los pacientes, lo que representa un punto crítico en cuanto al tiempo de diagnóstico y tratamiento. La demora en la detección puede derivar en una progresión irreversible del daño corneal, hasta llegar a etapas medias y avanzadas donde se requiere intervención quirúrgica para no perder la visión \cite{deteccion_temprana}.
         
-        La interpretación visual de mapas topográficos y tomográficos puede derivar en diagnósticos confusos o tardíos, particularmente en manos de médicos con menos experiencia, lo que fundamenta la necesidad de generar herramientas de asistencia al diagnóstico basadas en Inteligencia Artificial (IA) para estandarizar los criterios de evaluación y reducir la variabilidad inherente al proceso \cite{queratocono_ia}.
+        La interpretación visual de los mapas de tomografía corneal puede derivar en diagnósticos confusos o tardíos, en particular en manos de médicos con menos experiencia en el diagnóstico de la enfermedad. Por eso hacen falta herramientas basadas en Inteligencia Artificial (IA) que asistan la toma de decisiones en el diagnóstico, para estandarizar los criterios de evaluación y reducir la variabilidad del proceso \cite{queratocono_ia}.
 
     \subsection*{Indicadores cuantitativos}
 
-        Se estima que el queratocono afecta a más de 23,7 millones de personas en el mundo, con una prevalencia de 289 casos cada 100.000 habitantes~\cite{prevalencia_kc}. Los casos subclínicos son los más difíciles de detectar. Incluso los sistemas de IA actuales alcanzan una sensibilidad del 90\% en estos casos, frente al 98,6\% en casos ya manifestados~\cite{sensibilidad_ia_subclinica}. Es decir, uno de cada diez ojos con queratocono subclínico pasa desapercibido, contra menos de dos de cada cien en etapas más avanzadas.
+        Se estima que el queratocono afecta a más de 23,7 millones de personas en el mundo, con una prevalencia de 289 casos cada 100.000 habitantes, es decir, un 0,289\,\% de la población~\cite{prevalencia_kc}. Los casos subclínicos son los más difíciles de detectar. Incluso los sistemas de IA actuales alcanzan una sensibilidad del 90\% en estos casos, frente al 98,6\% en casos ya manifestados~\cite{sensibilidad_ia_subclinica}. Es decir, uno de cada diez ojos con queratocono subclínico pasa desapercibido, contra menos de dos de cada cien en etapas más avanzadas.
         
-        Estas dificultades generan una demora promedio de unos 3 años (2,9 ± 3,1) entre la primera consulta optométrica y la derivación al oftalmólogo~\cite{demora_diagnostica}. La demora tiene consecuencias graves. Hasta el 88\% de los casos de ectasia corneal postquirúrgica\footnote{Adelgazamiento y encorvamiento progresivo de la córnea posterior a una cirugía refractiva, cuando el tejido remanente pierde la resistencia necesaria para sostener la presión intraocular. Puede llegar a requerir un trasplante.} se atribuyen a ojos con queratocono que no fueron detectados antes de la cirugía~\cite{falsos_negativos_ectasia}.
+        Estas dificultades generan una demora promedio de unos 3 años (2,9 ± 3,1) entre la primera consulta optométrica\footnote{Consulta con un profesional de la optometría, que mide la agudeza visual y adapta anteojos o lentes de contacto. No es médico, así que ante un hallazgo sospechoso deriva al paciente al oftalmólogo para el diagnóstico.} y la derivación al oftalmólogo~\cite{demora_diagnostica}. La demora tiene consecuencias graves. Hasta el 88\% de los casos de ectasia corneal postquirúrgica\footnote{Adelgazamiento y encorvamiento progresivo de la córnea posterior a una cirugía refractiva, cuando el tejido remanente pierde la resistencia necesaria para sostener la presión intraocular. Puede llegar a requerir un trasplante.} se atribuyen a ojos con queratocono que no fueron detectados antes de la cirugía~\cite{falsos_negativos_ectasia}.
 
     \subsection*{Impacto local}
 
@@ -69,14 +69,15 @@
 
         Los fabricantes de equipos de diagnóstico incluyen \textit{software} de análisis con sus equipos. OCULUS ofrece la familia \Pentacam{}, que va desde modelos básicos hasta el \Pentacam{} AXL Wave con biometría y análisis de frente de onda~\cite{oculus}. Topcon ofrece topógrafos de Placido como el CA-800, que se conectan con sus plataformas de gestión de datos~\cite{topcon}. En ambos casos el \textit{software} solo funciona con los equipos de la marca. Un centro que ya tiene un equipo de otro fabricante no puede usarlo.
 
-        En Argentina no hay un \textit{software} como producto médico específico para queratocono. El referente más cercano es Entelai, una empresa argentina que aplica IA a resonancias magnéticas cerebrales y genera informes estandarizados para patologías neurológicas~\cite{entelai}. Esos estudios son de naturaleza muy distinta a un mapa corneal: la resonancia obtiene cortes del interior del cuerpo, mientras que la topografía y la tomografía corneal miden con luz la forma y el espesor de la córnea. Por eso Entelai no cubre los estudios oftalmológicos, que es el espacio al que apunta KERALYTIX.
+        En Argentina no hay un \textit{software} como producto médico específico para queratocono. El referente más cercano es Entelai, una empresa argentina que aplica IA a resonancias magnéticas cerebrales y genera informes estandarizados para patologías neurológicas~\cite{entelai}. Esos estudios son de naturaleza muy distinta a un mapa corneal: la resonancia obtiene cortes del interior del cuerpo, mientras que la tomografía corneal mide con luz la forma y el espesor de la córnea. Por eso Entelai no cubre los estudios oftalmológicos, que es el espacio al que apunta KERALYTIX.
 
     \subsection*{Comparativa de los antecedentes}
 
         Los antecedentes resuelven partes del problema por separado. Algunos analizan solo imágenes, otros siguen en etapa de investigación, y los productos comerciales no tienen un módulo específico para queratocono o dependen de un equipo propio. Ninguno combina imágenes y datos clínicos con una explicación visual de cada predicción, en una herramienta accesible para el oftalmólogo y adecuada al marco regulatorio local. La Tabla~\ref{tabla_antecedentes_comparativa} resume estas diferencias.
 
+        % talltblr no se corta entre páginas: si no entra, la tabla pasa entera a la siguiente
         \begingroup \setstretch{1.1}
-        \begin{longtblr}[
+        \vspace{0.3cm}\noindent\begin{talltblr}[
             caption = Tabla comparativa de antecedentes y aporte diferencial de la propuesta,
             label = tabla_antecedentes_comparativa
             ]{
@@ -120,8 +121,8 @@
             \textbf{KERALYTIX}
             & Detección temprana multimodal con explicación visual, en una aplicación web.
             & Prototipo entrenado con un \textit{dataset} público. Requiere validación con muestras locales. \\
-            
-        \end{longtblr}
+
+        \end{talltblr}
         \endgroup
         
 \phantomsection
@@ -129,7 +130,7 @@
 
     KERALYTIX se justifica por tres razones.
 
-    La primera es la accesibilidad. KERALYTIX trabaja con los mapas corneales que exportan los equipos de topografía y tomografía que ya tienen los centros de salud. No necesita \textit{hardware} nuevo, y eso facilita su adopción en una región con equipos variados. El prototipo se entrena con mapas de equipos \Orbscan{} porque son los que trae CornOrb, el \textit{dataset} público elegido para el desarrollo. El producto, en cambio, apunta al \Pentacam{}, que es el equipo más común en los centros de la provincia. Por eso las muestras locales se solicitan a esos centros desde el inicio del proyecto.
+    La primera es la accesibilidad. KERALYTIX trabaja con los mapas corneales que exportan los equipos de tomografía corneal que ya tienen los centros de salud. No necesita \textit{hardware} nuevo, y eso facilita su adopción en una región con equipos variados. El prototipo se entrena con mapas de equipos \Orbscan{} porque son los que trae CornOrb, el \textit{dataset} público elegido para el desarrollo. El producto, en cambio, apunta al \Pentacam{}, que es el equipo más común en los centros de la provincia. Por eso las muestras locales se solicitan a esos centros desde el inicio del proyecto.
 
     La segunda es que el diseño no depende de un fabricante. Como se vio en los antecedentes, el \textit{software} de las marcas comerciales solo funciona con sus propios equipos. KERALYTIX recibe los mapas como imágenes exportadas, así que puede adaptarse a distintos equipos sin que el centro cambie el que ya tiene. La adaptación al \Pentacam{} es el primer paso después del PFI y depende de contar con sus exportaciones. Otros equipos, como el \Sirius{}, quedan como línea futura.
 
@@ -159,7 +160,7 @@
 
             \item Integrar herramientas de inteligencia artificial explicable que proporcionen evidencia visual al oftalmólogo sobre las regiones corneales determinantes para cada predicción.
 
-            \item Desarrollar una aplicación web que permita al oftalmólogo cargar los estudios del paciente, ejecutar el modelo y consultar un informe con el resultado y su explicación visual.
+            \item Implementar una aplicación web que permita al oftalmólogo cargar los estudios del paciente, ejecutar el modelo y consultar un informe con el resultado y su explicación visual.
         \end{enumerate}
 
 \phantomsection
@@ -169,7 +170,7 @@
 
     \subsection*{Alcance del prototipo}
 
-        El prototipo funciona como una herramienta de apoyo. Recibe la información de un estudio corneal, la procesa con un modelo de IA y devuelve un resultado que el oftalmólogo interpreta y valida (Figura~\ref{fig:alcance_prototipo}).
+        El prototipo funciona como una herramienta de apoyo a la toma de decisiones del profesional en oftalmología. Recibe la información de un estudio corneal, la procesa con un modelo de IA y devuelve un resultado que el oftalmólogo interpreta y luego, con otras evidencias, valida (Figura~\ref{fig:alcance_prototipo}).
 
         \begin{figure}[H] \centering
             \input{img/esquema_alcance}
@@ -186,7 +187,7 @@
         \begin{itemize}
             \item \textbf{Tamaño de los conjuntos de datos:} los conjuntos de datos públicos de queratocono son escasos y de tamaño moderado. CornOrb reúne 1.454 ojos de 744 pacientes~\cite{zenodo}. Ese volumen alcanza para entrenar y evaluar un prototipo, pero es chico para arquitecturas más complejas como los \textit{Vision Transformers} o los modelos fundacionales.
 
-            \item \textbf{Falta de datos locales:} las muestras de pacientes de Misiones están en proceso de solicitud. Hasta que se obtengan, el desempeño del prototipo solo puede informarse sobre el conjunto de datos público. Si llegan durante el PFI, permitirán una evaluación preliminar sobre la población regional, pero no una validación clínica bajo el rigor reglamentario requerido.
+            \item \textbf{Falta de datos locales:} las muestras locales se solicitaron a centros de Misiones y de otras provincias, y la solicitud se encuentra en trámite legal (ver capítulo Desarrollo). Hasta que se obtengan, el desempeño del prototipo solo puede informarse sobre el conjunto de datos público. Si llegan durante el PFI, permitirán una evaluación preliminar sobre la población regional, pero no una validación clínica bajo el rigor reglamentario requerido.
 
             \item \textbf{Un único origen de datos:} todas las muestras de CornOrb vienen de un mismo tipo de equipo, el \Orbscan{}~3, y de centros de Argelia. Las características de esa población y de su atención pueden diferir de las de Argentina. Un modelo que funciona bien en una población no necesariamente mantiene su desempeño en otra, ni con otros equipos o protocolos. Como los centros de la provincia usan principalmente \Pentacam{}, el modelo deberá adaptarse a sus mapas antes de usarse con datos locales.
 
@@ -201,7 +202,7 @@
     \phantomsection
     \subsection{Queratocono: fisiopatología y diagnóstico}
 
-        El queratocono es una enfermedad ocular degenerativa y no inflamatoria. En ella la córnea, la parte transparente y curva en la superficie del ojo, se debilita y se adelgaza de forma progresiva hasta tomar una forma cónica (Figura~\ref{fig:comparacion_corneas}). Este cambio en su forma altera la manera en que la luz ingresa al ojo. Por eso aparecen astigmatismo irregular, miopía y una pérdida progresiva de la agudeza visual, que empeoran con el tiempo si la enfermedad no se detecta en etapas iniciales~\cite{queratocono, kcn_fisio}. Suele comenzar en la segunda década de la vida y puede progresar hasta la tercera o cuarta década, cuando generalmente se estabiliza~\cite{kcn_edad}.
+        El queratocono es una enfermedad ocular degenerativa y no inflamatoria. En ella la córnea, la parte transparente y curva en la superficie del ojo, se debilita y se adelgaza de forma progresiva hasta tomar una forma cónica (Figura~\ref{fig:comparacion_corneas}). Se la llama degenerativa porque el tejido corneal pierde su estructura con el tiempo. Disminuyen el colágeno y la cohesión entre sus fibras, y eso hace que la córnea se debilite. Su causa no se conoce del todo. Se la considera multifactorial, con una base genética sobre la que actúan factores ambientales, como el frotamiento crónico de los ojos y las alergias oculares~\cite{kcn_fisio}. Este cambio en su forma altera la manera en que la luz ingresa al ojo. Por eso aparecen astigmatismo irregular, miopía y una pérdida progresiva de la agudeza visual, que empeoran con el tiempo si la enfermedad no se detecta en etapas iniciales~\cite{queratocono, kcn_fisio}. Suele comenzar en la segunda década de la vida y puede progresar hasta la tercera o cuarta década, cuando generalmente se estabiliza~\cite{kcn_edad}.
 
         \begin{figure}[H] \centering
             \begin{subfigure}[b]{0.45\textwidth} \centering
@@ -221,7 +222,7 @@
 
         La enfermedad se conoce desde hace más de dos siglos. Su primera descripción se atribuye a Burchard Mauchart en 1748, que la llamó \textit{staphyloma diaphanum}. En 1854, John Nottingham hizo la primera descripción detallada y la diferenció de otras enfermedades de la córnea~\cite{historia_kc}.
 
-        El diagnóstico se basa en parámetros corneales que se miden con equipos de imagen. Los tomógrafos de Scheimpflug, como el \Pentacam{} y el \Sirius{}, fotografían la córnea en cortes. El \Orbscan{} combina un barrido con hendidura de luz y un disco de Placido. Los datos de este trabajo provienen de un \Orbscan{}. Entre los parámetros más relevantes están la curvatura máxima de la córnea (K~max), el espesor mínimo, es decir, el espesor de la córnea en su punto más delgado, y la elevación de las superficies anterior y posterior respecto de una superficie de referencia~\cite{kcn_parametros}. La Figura~\ref{fig:parametros_cornea}a muestra dónde se mide cada uno sobre una córnea con queratocono, y la Figura~\ref{fig:parametros_cornea}b cómo se ubican el punto más delgado y las orientaciones en grados vistos de frente. Varios de estos parámetros se combinan en sistemas de clasificación, como el sistema ABCD de Belin, que se describe más adelante.
+        El diagnóstico se basa en parámetros corneales que se miden con equipos de imagen. Los tomógrafos de Scheimpflug, como el \Pentacam{} y el \Sirius{}, fotografían la córnea en cortes. El \Orbscan{} combina un barrido con hendidura de luz y un disco de Placido. Los datos de este trabajo provienen de un \Orbscan{}. La topografía corneal mide solo la curvatura de la cara anterior de la córnea. La tomografía corneal agrega la cara posterior y el espesor~\cite{topo_tomo}. El \Orbscan{} combina las dos técnicas, y por eso a veces se lo describe como un equipo híbrido. Como los mapas que usa este trabajo incluyen la cara posterior y el espesor, en todo el informe se los llama mapas de tomografía corneal. La única excepción son los aranceles, donde se respeta el nombre de la práctica en el nomenclador, topografía corneal. Entre los parámetros más relevantes están la curvatura máxima de la córnea (K~max), el espesor mínimo, es decir, el espesor de la córnea en su punto más delgado, y la elevación de las superficies anterior y posterior respecto de una superficie de referencia~\cite{kcn_parametros}. La Figura~\ref{fig:parametros_cornea}a muestra dónde se mide cada uno sobre una córnea con queratocono, y la Figura~\ref{fig:parametros_cornea}b cómo se ubican el punto más delgado y las orientaciones en grados vistos de frente. Varios de estos parámetros se combinan en sistemas de clasificación, como el sistema ABCD de Belin, que se describe más adelante.
 
         \begin{figure}[H] \centering
             \resizebox{\linewidth}{!}{\input{img/esquema_parametros_cornea}}
@@ -265,19 +266,19 @@
 
         Una revisión sistemática reciente analizó diez modelos fundacionales en oftalmología. Ocho se centran en enfermedades de la retina. Fuera de la retina y del glaucoma, la única aplicación es la detección de tumores de la superficie ocular~\cite{jin_fm_oftalmologia}. La revisión también señala barreras para su uso clínico, como son la falta de interpretabilidad, la alta demanda de cómputo, la integración con los sistemas de los hospitales y la necesidad de que los especialistas los validen.
 
-        Estos modelos muestran el aporte de combinar varias fuentes de información y de reutilizar lo que una red ya aprendió. Los mapas de topografía corneal todavía no forman parte de los modelos fundacionales publicados. KERAFound apunta a cubrirlos, pero sigue en desarrollo. Por el volumen de datos y de cómputo que requieren, su adaptación al queratocono queda como línea futura.
+        Estos modelos muestran el aporte de combinar varias fuentes de información y de reutilizar lo que una red ya aprendió. Los mapas de tomografía corneal todavía no forman parte de los modelos fundacionales publicados. KERAFound apunta a cubrirlos, pero sigue en desarrollo. Por el volumen de datos y de cómputo que requieren, su adaptación al queratocono queda como línea futura.
 
     \phantomsection
     \subsection{Explicabilidad de la Inteligencia Artificial (XAI)}
 
-        La XAI busca que el profesional pueda entender y verificar por qué el modelo dio un resultado. Sin ella, el modelo funciona como una ``caja negra''. El médico ve la predicción pero no sabe en qué se basó, y eso genera desconfianza y dificulta su adopción en la práctica clínica~\cite{jin_fm_oftalmologia}. La explicabilidad también ayuda a detectar errores del modelo. Si el modelo se basa en zonas de la imagen que no tienen relación con la enfermedad, el especialista puede notarlo.
+        La XAI busca que el profesional pueda entender y verificar por qué el modelo entregó un resultado. Sin ella, el modelo funciona como una ``caja negra''. El médico ve la predicción pero no sabe en qué se basó, y eso genera desconfianza y dificulta su adopción en la práctica clínica~\cite{jin_fm_oftalmologia}. La explicabilidad también ayuda a detectar errores del modelo. Si el modelo se basa en zonas de la imagen que no tienen relación con la enfermedad, el especialista puede notarlo.
 
         Una de las técnicas más usadas en imágenes médicas es Grad-CAM. Genera un mapa de calor que resalta las regiones de la imagen que más influyeron en la decisión del modelo~\cite{gradcam}. En el queratocono, el mapa muestra qué zonas de la córnea llevaron a la predicción, y así el oftalmólogo puede comprobar si coinciden con lo que él observa.
 
     \phantomsection
     \subsection{\textit{Software} como producto médico y marco regulatorio}
 
-        Un SaMD es un \textit{software} destinado a usarse con uno o más fines médicos que cumple esa función sin formar parte de un equipo médico~\cite{imdrf_samd}. KERALYTIX entra en esta categoría. Analiza estudios corneales para apoyar un diagnóstico, y funciona por separado del equipo que generó esos estudios.
+        Un SaMD es un \textit{software} destinado a usarse con uno o más fines médicos que cumple esa función sin formar parte de un equipo médico~\cite{imdrf_samd}. KERALYTIX se cataloga en esta categoría, dado que analiza estudios corneales para apoyar un diagnóstico y funciona por separado del equipo que generó esos estudios.
 
         En Argentina, los productos médicos se clasifican según su riesgo en cuatro clases, de la I (menor riesgo) a la IV (mayor riesgo)~\cite{dispo_2318}. La Disposición N.º 9688/2019 establece que el \textit{software} que funciona de forma independiente se considera un producto médico activo~\cite{dispo_9688}. La Disposición N.º 2318/2002 ubica en la Clase II a los productos médicos activos con fines de diagnóstico. Por eso KERALYTIX corresponde a la Clase II.
 
@@ -332,31 +333,31 @@
 
     La planificación distingue dos horizontes. El primero corresponde al PFI y abarca las tres primeras fases, que terminan en el prototipo descrito en la sección Alcance y limitaciones. El segundo corresponde a la proyección del producto. Incluye las fases cuatro y cinco, que hacen falta para llevar el prototipo al uso clínico y comercial y quedan fuera del PFI.
 
-    Para el PFI se establece una línea base de cinco meses, de agosto a diciembre de 2026. Se suma una reserva de contingencia de un mes, enero de 2027, para absorber retrasos. Esos retrasos pueden venir de la naturaleza iterativa del modelado o de los riesgos identificados en la sección Gestión de riesgos.
+    Para el PFI se establece una línea base de cinco meses, de agosto a diciembre de 2026. Se suma una reserva de contingencia de un mes, enero de 2027, para absorber retrasos. Esos retrasos pueden venir de la naturaleza iterativa del modelado o de los riesgos identificados en el capítulo Estudio financiero y detallados en su anexo.
 
     \subsection*{Primera fase: comprensión y selección de datos}
 
-        La primera fase ocupa el mes uno, agosto de 2026. Desde el inicio se definen los requisitos regulatorios, legales y de calidad. También se fijan las políticas de documentación y trazabilidad que pedirá la inscripción de KERALYTIX como producto médico. Así, cada decisión queda registrada durante el desarrollo y no hay que reconstruirla al final. En esta fase se seleccionó CornOrb~\cite{zenodo} como conjunto de datos de trabajo, por ser público y reunir los mapas corneales y las variables clínicas de cada ojo. Sobre él se hace el análisis exploratorio, cuyos resultados se presentan en el capítulo Desarrollo.
+        La primera fase ocupa el mes uno, agosto de 2026. Desde el inicio se definen los requisitos regulatorios, legales y de calidad. También se fijan las políticas de documentación y trazabilidad que pedirá la inscripción de KERALYTIX como producto médico. Así, cada decisión queda registrada durante el desarrollo y no hay que reconstruirla al final. En esta fase se seleccionó CornOrb~\cite{zenodo} como conjunto de datos de trabajo, por ser público y reunir los mapas corneales y las variables clínicas de cada ojo. Sobre él se hace el análisis exploratorio, y sus resultados se presentan en el capítulo Desarrollo. Lo que muestra ese análisis vuelve sobre la comprensión del problema. Por ejemplo, define cómo se tratan las mediciones repetidas y los valores imposibles antes de entrenar.
 
         En la misma fase se inician las solicitudes de muestras locales anonimizadas a centros oftalmológicos de la región. Las solicitudes siguen en paralelo durante el resto del PFI. Si las muestras llegan a tiempo, se usan para una primera evaluación del modelo sobre datos regionales, que muestra cuánto cambia su desempeño con otro equipo y otra población. El lote completo se reserva para la validación clínica de la cuarta fase.
 
     \subsection*{Segunda fase: modelado}
 
-        La segunda fase abarca los meses dos a cuatro, de septiembre a noviembre de 2026. Es la fase iterativa de la metodología. Los datos se preparan para el entrenamiento y se prueban arquitecturas multimodales que combinan una rama convolucional para los mapas corneales con una rama para las variables clínicas. La rama convolucional puede partir de una red ya entrenada con otras imágenes, lo que se llama aprendizaje por transferencia. El modelo elegido se entrena y se evalúa con la partición de entrenamiento y prueba que trae el \textit{dataset}, priorizando la reducción de falsos negativos. Si la evaluación no da resultados aceptables, se vuelve a la preparación de los datos o al modelado. Por último, se integra Grad-CAM para generar la explicación visual.
+        La segunda fase abarca los meses dos a cuatro, de septiembre a noviembre de 2026. Es la fase iterativa de la metodología. Los datos se preparan para el entrenamiento y se prueban arquitecturas multimodales que combinan una rama convolucional para los mapas corneales con una rama para las variables clínicas. La rama convolucional puede partir de una red ya entrenada con otras imágenes, lo que se llama aprendizaje por transferencia. El modelo elegido se entrena y se evalúa con la partición de entrenamiento y prueba que trae el \textit{dataset}, priorizando la reducción de falsos negativos. Si los resultados de la evaluación no son aceptables, se vuelve a la preparación de los datos o al modelado. Por último, se integra Grad-CAM para generar la explicación visual.
 
     \subsection*{Tercera fase: aplicación web}
 
         La tercera fase abarca los meses cuatro y cinco, noviembre y diciembre de 2026, y se superpone con el cierre de la segunda. En ella el modelo se integra a una aplicación web. El \textit{backend} es la parte del servidor y expone el modelo mediante una interfaz de programación (API\footnote{Por sus siglas en inglés, \textit{Application Programming Interface}.}) construida con FastAPI. El \textit{frontend} es la interfaz que usa el oftalmólogo y se desarrolla con React.
 
-        La aplicación permite cargar los estudios de un paciente, ejecutar el modelo y consultar un informe con el resultado, el nivel de confianza y el mapa de calor. También incluye la gestión de usuarios que necesita el modelo de suscripción. Para las pruebas se publica en un servidor virtual privado (VPS\footnote{Por sus siglas en inglés, \textit{Virtual Private Server}.}).
+        La aplicación permite cargar los estudios de un paciente, ejecutar el modelo y consultar un informe con el resultado, el nivel de confianza y el mapa de calor. También incluye la gestión de usuarios que necesita el modelo de suscripción. Para las pruebas se publica en un servidor virtual privado (VPS\footnote{Por sus siglas en inglés, \textit{Virtual Private Server}.}). Las pruebas con el modelo ya integrado pueden devolver ajustes a la segunda fase, por ejemplo en el formato con el que el modelo recibe los mapas o en su tiempo de respuesta.
 
     \subsection*{Proyección del producto}
 
         Después del PFI, llevar KERALYTIX al uso clínico y comercial requiere dos fases más, de dos meses cada una.
 
-        La cuarta fase es la validación clínica y las pruebas con usuarios. Primero, el modelo se adapta a los mapas del \Pentacam{}, el equipo de los centros locales, con parte de las muestras obtenidas. Después, el desempeño del modelo se verifica con unos 150 estudios locales que no se usaron en el entrenamiento. Sobre la sensibilidad y la especificidad se calcula un intervalo de confianza del 90\%. También se ajusta la interfaz a partir de pruebas de uso con personal médico.
+        La cuarta fase es la validación clínica y las pruebas con usuarios. Primero, el modelo se adapta a los mapas del \Pentacam{}, el equipo de los centros locales, con parte de las muestras obtenidas. Después, el desempeño del modelo se verifica con unos 150 estudios locales que no se usaron en el entrenamiento. Sobre la sensibilidad y la especificidad se calcula un intervalo de confianza del 90\%. También se ajusta la interfaz a partir de pruebas de uso con personal médico. Si el desempeño con los estudios locales no alcanza lo esperado, se vuelve a la segunda fase para ajustar o reentrenar el modelo antes de seguir.
 
-        La quinta fase es la certificación y el lanzamiento. Se cierra el informe técnico armado durante todo el desarrollo. Con el apoyo de un abogado, se gestiona la inscripción de KERALYTIX como producto médico Clase II ante la ANMAT. También se aprueban los contratos de confidencialidad, los términos de uso con limitación de responsabilidad clínica y los consentimientos informados, según la Ley N.º 25.326. Por último, se lanza la campaña de comunicación y se elaboran la documentación técnica y el manual de usuario.
+        La quinta fase es la certificación y el lanzamiento. Se cierra el informe técnico armado durante todo el desarrollo. Con el apoyo de un abogado, se gestiona la inscripción de KERALYTIX como producto médico Clase II ante la ANMAT. También se aprueban los contratos de confidencialidad, los términos de uso con limitación de responsabilidad clínica y los consentimientos informados, según la Ley N.º 25.326. Por último, se lanza la campaña de comunicación y se elaboran la documentación técnica y el manual de usuario. Las observaciones que haga la ANMAT durante la inscripción pueden requerir cambios en la documentación o en el \textit{software} antes del lanzamiento.
 
         Sumando el PFI, con su reserva de contingencia, y estas dos fases, el desarrollo completo dura diez meses. El lanzamiento comercial es a partir del mes once. Este horizonte es la base del análisis económico del capítulo Estudio financiero.
 
