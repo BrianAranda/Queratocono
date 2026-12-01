@@ -1,0 +1,165 @@
+% LTeX: enabled=false
+% =====================================================================
+% PROTOTIPO DESCARTABLE - no forma parte de la presentación.
+% Pregunta: ¿cómo mostrar la composición de CornOrb en la filmina
+% "Fases y resultados | Fase 1: revisión de los datos" solo con una torta,
+% con el porcentaje escrito dentro de cada porción?
+% Datos: 1.454 registros, 889 normales (61,1 %) y 565 con queratocono (38,9 %).
+% Compilar desde "4. Presentacion":
+%   pdflatex -output-directory=prototipo/build prototipo/prototipo_revision_datos.tex  (dos veces)
+% =====================================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+\input{config/packages}
+\input{config/formato}
+\input{config/datos}
+
+\newcommand{\variante}[1]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south east, fill=rojo, text=white, font=\tiny\bfseries, inner sep=2.5pt]
+            at ([xshift=-2pt, yshift=0.55cm]current page.south east) {PROTOTIPO · #1};
+    \end{tikzpicture}}
+
+% Colores del EDA
+\definecolor{edaazul}{HTML}{2E86AB}
+\definecolor{edanaranja}{HTML}{E4572E}
+
+% Porciones: queratocono 38,9 % = 140° desde arriba en sentido horario;
+% normal, los 220° restantes. #1 = radio exterior, #2 = radio interior (0 = torta)
+\newcommand{\porciones}[2]{%
+    \fill[edanaranja] (90:#1) arc[start angle=90, end angle=-50, radius=#1]
+        -- (-50:#2) arc[start angle=-50, end angle=90, radius=#2] -- cycle;
+    \fill[edaazul] (-50:#1) arc[start angle=-50, end angle=-270, radius=#1]
+        -- (90:#2) arc[start angle=90, end angle=-50+360, radius=#2] -- cycle;
+    \draw[white, line width=1.2pt] (90:#2) -- (90:#1) (-50:#2) -- (-50:#1);}
+
+% Texto de puntos, común a las variantes de dos columnas
+\newcommand{\puntos}{%
+    \footnotesize
+    \textbf{Puntos positivos}
+    \begin{itemize}
+        \item No faltan datos ni imágenes de ningún paciente.
+        \item Los ojos de un mismo paciente nunca quedan repartidos entre entrenamiento y prueba.
+    \end{itemize}
+    \textbf{Puntos a tratar}
+    \begin{itemize}
+        \item 46 ojos medidos más de una vez.
+        \item Un código de paciente mal escrito.
+    \end{itemize}}
+
+\begin{document}
+\tema{07}
+
+% =====================================================================
+% A: torta a la izquierda, porcentaje adentro y nombre afuera
+% (es la que está hoy en la presentación)
+% =====================================================================
+\begin{frame}{Fases y resultados}{Fase 1: revisión de los datos}
+    \variante{Revisión A - torta con nombres afuera}
+    \begin{columns}[c]
+        \begin{column}{0.52\textwidth}
+            \centering
+            {\small\bfseries Registros por diagnóstico\par}\vspace{0.2cm}
+            \begin{tikzpicture}
+                \porciones{1.6}{0}
+                \node[white, font=\small\bfseries] at (20:0.96) {38,9\,\%};
+                \node[white, font=\small\bfseries] at (200:0.88) {61,1\,\%};
+                \node[anchor=west, font=\footnotesize, align=left] at (20:1.75) {Queratocono\\565 registros};
+                \node[anchor=east, font=\footnotesize, align=right] at (200:1.75) {Normal\\889 registros};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.44\textwidth}\puntos\end{column}
+    \end{columns}
+    \alcanzado{Objetivo 1}
+\end{frame}
+
+% =====================================================================
+% B: dona con el total en el centro y leyenda debajo
+% =====================================================================
+\begin{frame}{Fases y resultados}{Fase 1: revisión de los datos}
+    \variante{Revisión B - dona con el total al centro}
+    \begin{columns}[c]
+        \begin{column}{0.52\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \porciones{1.95}{0.9}
+                \node[white, font=\footnotesize\bfseries] at (20:1.42) {38,9\,\%};
+                \node[white, font=\footnotesize\bfseries] at (200:1.42) {61,1\,\%};
+                \node[align=center] at (0,0) {{\Large\bfseries 1.454}\\{\scriptsize registros}};
+            \end{tikzpicture}\par\vspace{0.25cm}
+            {\footnotesize\textcolor{edaazul}{$\blacksquare$} Normal (889)\qquad
+                           \textcolor{edanaranja}{$\blacksquare$} Queratocono (565)\par}
+        \end{column}
+        \begin{column}{0.44\textwidth}\puntos\end{column}
+    \end{columns}
+    \alcanzado{Objetivo 1}
+\end{frame}
+
+% =====================================================================
+% C: puntos en tarjetas a la izquierda y torta a la derecha,
+% con nombre y porcentaje dentro de cada porción
+% =====================================================================
+\begin{frame}{Fases y resultados}{Fase 1: revisión de los datos}
+    \variante{Revisión C - tarjetas y torta con todo adentro}
+    \begin{columns}[c]
+        \begin{column}{0.5\textwidth}
+            \footnotesize
+            \begin{tikzpicture}
+                \node[fill=gris, text width=6.1cm, inner sep=6pt, align=left,
+                      execute at begin node={\hyphenpenalty=10000}] (pos)
+                    {\textbf{Puntos positivos}\\[2pt]
+                     No faltan datos ni imágenes de ningún paciente.\\[2pt]
+                     Los ojos de un mismo paciente nunca quedan repartidos entre entrenamiento y prueba.};
+                \fill[verde] (pos.north west) rectangle ([xshift=3pt]pos.south west);
+                \node[fill=gris, text width=6.1cm, inner sep=6pt, align=left, below=0.3cm of pos] (tra)
+                    {\textbf{Puntos a tratar}\\[2pt]
+                     46 ojos medidos más de una vez.\\[2pt]
+                     Un código de paciente mal escrito.};
+                \fill[edanaranja] (tra.north west) rectangle ([xshift=3pt]tra.south west);
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            {\small\bfseries Registros por diagnóstico\par}\vspace{0.2cm}
+            \begin{tikzpicture}
+                \porciones{1.85}{0}
+                \node[white, font=\footnotesize, align=center] at (20:1.05) {\textbf{38,9\,\%}\\{\scriptsize Queratocono}\\{\scriptsize 565}};
+                \node[white, font=\footnotesize, align=center] at (200:0.95) {\textbf{61,1\,\%}\\{\scriptsize Normal}\\{\scriptsize 889}};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \alcanzado{Objetivo 1}
+\end{frame}
+
+% =====================================================================
+% D: torta arriba al centro y los puntos debajo, en dos columnas
+% =====================================================================
+\begin{frame}{Fases y resultados}{Fase 1: revisión de los datos}
+    \variante{Revisión D - torta centrada y puntos debajo}
+    \centering
+    \begin{tikzpicture}
+        \porciones{1.35}{0}
+        \node[white, font=\footnotesize\bfseries] at (20:0.8) {38,9\,\%};
+        \node[white, font=\footnotesize\bfseries] at (200:0.75) {61,1\,\%};
+        \node[anchor=west, font=\footnotesize, align=left] at (20:1.5) {Queratocono\\565 registros};
+        \node[anchor=east, font=\footnotesize, align=right] at (200:1.5) {Normal\\889 registros};
+    \end{tikzpicture}\par\vspace{0.3cm}
+    \begin{columns}[T, totalwidth=0.9\textwidth]
+        \begin{column}{0.48\textwidth}
+            \footnotesize\textbf{Puntos positivos}
+            \begin{itemize}
+                \item No faltan datos ni imágenes de ningún paciente.
+                \item Los ojos de un mismo paciente nunca quedan repartidos entre entrenamiento y prueba.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \footnotesize\textbf{Puntos a tratar}
+            \begin{itemize}
+                \item 46 ojos medidos más de una vez.
+                \item Un código de paciente mal escrito.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \alcanzado{Objetivo 1}
+\end{frame}
+
+\end{document}

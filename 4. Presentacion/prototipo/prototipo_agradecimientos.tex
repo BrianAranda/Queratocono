@@ -1,0 +1,134 @@
+% LTeX: enabled=false
+% =====================================================================
+% PROTOTIPO DESCARTABLE - no forma parte de la presentación.
+% Pregunta: ¿cómo debería verse la filmina final de agradecimientos?
+% Cuatro variantes en blanco y negro, con los logos de la carátula A.
+% Compilar desde "4. Presentacion":
+%   pdflatex -output-directory=prototipo/build prototipo/prototipo_agradecimientos.tex  (dos veces)
+% =====================================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+\input{config/packages}
+\input{config/formato}
+\input{config/datos}
+
+\newcommand{\variante}[1]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north east, fill=rojo, text=white, font=\tiny\bfseries, inner sep=2.5pt]
+            at ([xshift=-2pt, yshift=-2pt]current page.north east) {PROTOTIPO · #1};
+    \end{tikzpicture}}
+
+% Logos institucionales en las esquinas superiores, igual que en la carátula A
+\newcommand{\logosarriba}{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=west] at ([xshift=0.9cm, yshift=-1.05cm]current page.north west)
+            {\includegraphics[height=0.75cm]{logo_unam_negro.png}};
+        \node[anchor=east] at ([xshift=-0.9cm, yshift=-1.05cm]current page.north east)
+            {\includegraphics[height=1cm]{logo_fi_unam_negro.png}};
+    \end{tikzpicture}\par}
+
+\begin{document}
+
+% =====================================================================
+% A: espejo de la carátula. Mismos logos arriba, isotipo + "¡Gracias!"
+% al centro y los agradecimientos en tres grupos separados por líneas
+% =====================================================================
+\begin{frame}[plain, t]
+    \variante{Agradecimientos A - espejo de la carátula}
+    \logosarriba
+    \centering
+    \vspace*{1.9cm}
+    \raisebox{-0.5\height}{\includegraphics[height=1.3cm]{logotipo_solo.png}}%
+    \hspace{0.35cm}%
+    \raisebox{-0.5\height}{\fontsize{26}{28}\selectfont\bfseries ¡Gracias!}\par
+    \vspace{0.8cm}
+    \begin{tabular}{c|c|c}
+        \rule{0pt}{2.2ex}\small\bfseries Equipo docente & \small\bfseries Docente tutor & \small\bfseries Colaboradores \\[2pt]
+        \hspace{0.4cm}\small Proyecto final integrador\hspace{0.4cm} &
+        \hspace{0.4cm}\small Ing. Matias Gabriel Krujoski\hspace{0.4cm} &
+        \hspace{0.4cm}\small Gonzalo Pozzo\hspace{0.4cm} \\
+        & & \small Dr. Roberto Albertazzi \\
+    \end{tabular}\par
+    \vspace{0.8cm}
+    {\small\color{gray}Proyecto final integrador [IC-522] - Facultad de Ingeniería, UNaM\par}
+\end{frame}
+
+% =====================================================================
+% B: créditos. "Gracias" grande a la izquierda y una lista tipo créditos
+% a la derecha; abajo, los tres logos sobre una línea negra
+% =====================================================================
+\begin{frame}[plain]
+    \variante{Agradecimientos B - créditos con pie de logos}
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[black, line width=0.6pt] ([xshift=0.9cm, yshift=1.55cm]current page.south west)
+                                       -- ([xshift=-0.9cm, yshift=1.55cm]current page.south east);
+        \node[anchor=west] at ([xshift=0.9cm, yshift=0.8cm]current page.south west)
+            {\includegraphics[height=0.6cm]{logo_unam_negro.png}};
+        \node at ([yshift=0.8cm]current page.south)
+            {\includegraphics[height=1cm]{logotipo_solo.png}};
+        \node[anchor=east] at ([xshift=-0.9cm, yshift=0.8cm]current page.south east)
+            {\includegraphics[height=0.8cm]{logo_fi_unam_negro.png}};
+    \end{tikzpicture}
+    \vspace{-0.9cm}
+    \begin{columns}[c, totalwidth=\textwidth]
+        \begin{column}{0.4\textwidth}
+            {\fontsize{34}{36}\selectfont\bfseries ¡Gracias!\par}
+            \vspace{0.3cm}
+            {\small A quienes acompañaron el desarrollo de KERALYTIX.\par}
+        \end{column}
+        \begin{column}{0.55\textwidth}
+            \small
+            {\color{gray}\scriptsize EQUIPO DOCENTE\par}Proyecto final integrador\par
+            \vspace{0.15cm}{\color{gray!50}\hrule}\vspace{0.2cm}
+            {\color{gray}\scriptsize DOCENTE TUTOR\par}Ing. Matias Gabriel Krujoski\par
+            \vspace{0.15cm}{\color{gray!50}\hrule}\vspace{0.2cm}
+            {\color{gray}\scriptsize COLABORADORES\par}Gonzalo Pozzo, programador\par Dr. Roberto Albertazzi\par
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+% C: mínima. Isotipo grande, "¡Gracias!" y una sola oración;
+% los logos institucionales chicos en las esquinas inferiores
+% =====================================================================
+\begin{frame}[plain]
+    \variante{Agradecimientos C - mínima}
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south west] at ([xshift=0.9cm, yshift=0.6cm]current page.south west)
+            {\includegraphics[height=0.6cm]{logo_unam_negro.png}};
+        \node[anchor=south east] at ([xshift=-0.9cm, yshift=0.6cm]current page.south east)
+            {\includegraphics[height=0.8cm]{logo_fi_unam_negro.png}};
+    \end{tikzpicture}
+    \centering
+    \vspace{-0.6cm}
+    \includegraphics[height=2.3cm]{logotipo_solo.png}\par
+    \vspace{0.4cm}
+    {\fontsize{28}{30}\selectfont\bfseries ¡Gracias!\par}
+    \vspace{0.5cm}
+    \parbox{0.9\textwidth}{\centering\small
+        Al equipo docente de Proyecto final integrador, a nuestro tutor, el Ing.~Matias Gabriel Krujoski,\
+        y a Gonzalo Pozzo y al Dr.~Roberto Albertazzi por su colaboración.}
+\end{frame}
+
+% =====================================================================
+% D: tarjetas grises. Logos arriba como la carátula, título centrado
+% y tres cajas grises sin encabezado, como las de Próximos pasos
+% =====================================================================
+\begin{frame}[plain, t]
+    \variante{Agradecimientos D - tarjetas grises}
+    \logosarriba
+    \centering
+    \vspace*{2.0cm}
+    {\fontsize{26}{28}\selectfont\bfseries ¡Gracias!\par}
+    \vspace{0.7cm}
+    \setlength{\fboxsep}{0pt}%
+    \colorbox{gris}{\parbox[c][1.9cm][c]{0.29\textwidth}{\centering
+        {\small\bfseries Equipo docente\par}\vspace{0.15cm}{\small Proyecto final integrador\par}}}\hfill
+    \colorbox{gris}{\parbox[c][1.9cm][c]{0.29\textwidth}{\centering
+        {\small\bfseries Docente tutor\par}\vspace{0.15cm}{\small Ing. Matias Gabriel Krujoski\par}}}\hfill
+    \colorbox{gris}{\parbox[c][1.9cm][c]{0.29\textwidth}{\centering
+        {\small\bfseries Colaboradores\par}\vspace{0.15cm}{\small Gonzalo Pozzo\par Dr. Roberto Albertazzi\par}}}\par
+    \vspace{0.8cm}
+    \includegraphics[height=1cm]{logotipo_solo.png}
+\end{frame}
+
+\end{document}

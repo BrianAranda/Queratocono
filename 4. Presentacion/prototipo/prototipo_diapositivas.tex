@@ -1,0 +1,82 @@
+% LTeX: enabled=false
+% =====================================================================
+% PROTOTIPO DESCARTABLE - no forma parte de la presentación.
+% Ronda final de la carátula: variantes A y C.
+% (La justificación y el marco teórico C ya pasaron a partes/01-proyecto.tex.)
+% Compilar desde "4. Presentacion":
+%   pdflatex -output-directory=prototipo/build prototipo/prototipo_diapositivas.tex  (dos veces)
+% =====================================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+\input{config/packages}
+\input{config/formato}
+\input{config/datos}
+
+% Etiqueta de la variante, arriba a la derecha
+\newcommand{\variante}[1]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north east, fill=rojo, text=white, font=\tiny\bfseries, inner sep=2.5pt]
+            at ([xshift=-2pt, yshift=-2pt]current page.north east) {PROTOTIPO · #1};
+    \end{tikzpicture}}
+
+\begin{document}
+
+% =====================================================================
+% CARÁTULA A: logos institucionales en las esquinas superiores,
+% isotipo y nombre en negro al centro
+% =====================================================================
+\begin{frame}[plain, t]
+    \variante{Carátula A - logos en las esquinas}
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=west] at ([xshift=0.9cm, yshift=-1.05cm]current page.north west)
+            {\includegraphics[height=0.75cm]{logo_unam_negro.png}};
+        \node[anchor=east] at ([xshift=-0.9cm, yshift=-1.05cm]current page.north east)
+            {\includegraphics[height=1cm]{logo_fi_unam_negro.png}};
+    \end{tikzpicture}\par
+    \centering
+    \vspace*{1.9cm}
+    \raisebox{-0.5\height}{\includegraphics[height=1.3cm]{logotipo_solo.png}}%
+    \hspace{0.35cm}%
+    \raisebox{-0.5\height}{\fontsize{26}{28}\selectfont\bfseries\inserttitle}\par
+    \vspace{0.45cm}
+    {\large\insertsubtitle\par}\vspace{0.5cm}
+    {\normalsize Integrantes: \insertauthor\par}\vspace{0.15cm}
+    {\small Docente tutor: Ing. Krujoski, Matias Gabriel\par}\vspace{0.3cm}
+    {\small\color{gray}\insertinstitute\par\insertdate\par}
+\end{frame}
+
+% =====================================================================
+% CARÁTULA C: logo grande a la izquierda, texto a la derecha,
+% instituciones en una franja gris al pie.
+% Todo se ubica con TikZ: el bloque central queda centrado en vertical
+% entre la franja (1,45 cm) y el borde superior (9 cm), es decir,
+% 0,725 cm por encima del centro de la hoja. En horizontal, logo (7,4 cm)
+% + separación (0,5 cm) + texto (6,8 cm) = 14,7 cm, centrados en 16 cm.
+% =====================================================================
+\begin{frame}[plain]
+    \variante{Carátula C - logo grande y franja institucional}
+    \begin{tikzpicture}[remember picture, overlay]
+        % Franja institucional
+        \fill[gris] (current page.south west) rectangle ([yshift=1.45cm]current page.south east);
+        \draw[black, line width=0.8pt] ([yshift=1.45cm]current page.south west) -- ([yshift=1.45cm]current page.south east);
+        \node[anchor=west] at ([xshift=0.9cm, yshift=0.72cm]current page.south west)
+            {\includegraphics[height=0.65cm]{logo_unam_negro.png}};
+        \node[anchor=east] at ([xshift=-0.9cm, yshift=0.72cm]current page.south east)
+            {\includegraphics[height=0.87cm]{logo_fi_unam_negro.png}};
+        \node[font=\scriptsize, text=gray, align=center] at ([yshift=0.72cm]current page.south)
+            {Proyecto final integrador [IC-522]\\Oberá, Misiones - \today};
+        % Bloque central
+        \coordinate (centro) at ([yshift=0.725cm]current page.center);
+        \node[anchor=west, inner sep=0pt] at ([xshift=0.65cm]current page.west |- centro)
+            {\includegraphics[width=7.4cm]{logo_keralytix_recortado.png}};
+        \node[anchor=west, inner sep=0pt, text width=6.8cm, align=left]
+            at ([xshift=8.55cm]current page.west |- centro) {%
+            {\fontsize{15.4}{18.5}\selectfont\bfseries Sistema de soporte para la decisión clínica temprana del queratocono mediante IA multimodal\par}
+            \vspace{0.25cm}{\hrule height 0.6pt}\vspace{0.4cm}
+            {\small Integrantes\par}\vspace{0.08cm}
+            {\normalsize Aranda, Brian Ezequiel\par Wlodeck, Fabricio Joaquín\par}\vspace{0.35cm}
+            {\small Docente tutor\par}\vspace{0.08cm}
+            {\normalsize Ing. Krujoski, Matias Gabriel\par}};
+    \end{tikzpicture}
+\end{frame}
+
+\end{document}

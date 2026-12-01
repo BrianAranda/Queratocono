@@ -4,59 +4,113 @@
 \seccion{Balance}
 
 % ===============================================================
-% 12. Objetivos y resultados
+% 12. Seguimiento de objetivos
 % ===============================================================
 
-\begin{frame}{Lo que nos propusimos y lo que logramos}
+\tema{08}
+\begin{frame}{Seguimiento de objetivos}{Lo que nos propusimos y lo que logramos}
     \begin{tabla}{colspec = {Q[c,m,0.7cm] Q[l,m,4.3cm] X[l,m] Q[c,m,2.3cm]},
                   rows = {font=\footnotesize}, rowsep = 1pt}
         Obj. & Qué nos propusimos & Qué logramos & Estado \\
         1 & Analizar un conjunto de datos público & CornOrb seleccionado y revisado, con los datos a corregir identificados & \etiq{verde}{Alcanzado} \\
-        2 & Construir el modelo de IA & Primera prueba con los mapas: detecta el 92\,\% de los queratoconos sin falsos positivos. Se siguen probando redes y estrategias, y falta la fusión con los datos clínicos & \etiq{azul}{En proceso} \\
-        3 & Integrar la explicación visual & Grad-CAM funcionando sobre los mapas. Falta mostrarlo en el informe & \etiq{azul}{En proceso} \\
+        2 & Construir el modelo de IA & Primera prueba con los mapas: detecta el 91\,\% de los queratoconos sin falsos positivos. Se siguen probando redes y estrategias, y falta la fusión con los datos clínicos & \etiq{azul}{Finalizando} \\
+        3 & Integrar la explicación visual & Grad-CAM funcionando sobre los mapas. Falta mostrarlo en el informe & \etiq{verde}{Alcanzado} \\
         4 & Desarrollar la aplicación web & Partes y herramientas definidas (React y FastAPI) & \etiq{azul}{En proceso} \\
-        --- & Conseguir datos locales para validar & 9 centros contactados, charla con Roberto Albertazzi y trámites en curso & \etiq{gray}{Por empezar} \\
+        --- & Conseguir datos locales para validar & 9 centros contactados, charla con Roberto Albertazzi y modelo de convenio en trámite & \etiq{azul}{En proceso} \\
     \end{tabla}
+\end{frame}
+
+\seccion{Estudio financiero}
+
+% ===============================================================
+% Estudio financiero 1: precio, financiamiento y flujos de caja
+% (figuras exportadas del informe)
+% ===============================================================
+\tema{09}
+\begin{frame}{Estudio financiero}{Precio y flujo de caja}
+    % Tres datos clave arriba, del mismo ancho
+    \begin{center}
+        \setlength{\fboxsep}{4pt}%
+        \fcolorbox{azul}{gris}{\parbox[c][0.95cm][c]{0.29\textwidth}{\centering\footnotesize
+            \textbf{Precio}\\ \$\,180.000 por mes por suscriptor}}\hfill
+        \fcolorbox{azul}{gris}{\parbox[c][0.95cm][c]{0.29\textwidth}{\centering\footnotesize
+            \textbf{Financiamiento}\\ 2 créditos del FCM (\$\,12 M) y aporte propio (\$\,8,5 M)}}\hfill
+        \fcolorbox{azul}{gris}{\parbox[c][0.95cm][c]{0.29\textwidth}{\centering\footnotesize
+            \textbf{Punto de equilibrio}\\ 3 suscriptores, con las cuotas}}
+    \end{center}
+    \vspace{0.05cm}
+    \includegraphics[width=0.495\linewidth]{financiero/flujo_meses_financiado.pdf}\hfill
+    \includegraphics[width=0.495\linewidth]{financiero/flujo_anios_financiado.pdf}
+    \vspace{0.1cm}
+
+    {\footnotesize El año 2 es el más exigente. Desde el año 3 el flujo neto es positivo.}
+\end{frame}
+
+% ===============================================================
+% Estudio financiero 2: TREMA, VAN, TIR y sensibilidad
+% (tablas 27 y 28 del informe, la segunda reducida)
+% ===============================================================
+\begin{frame}{Estudio financiero}{Rentabilidad}
+    \vspace{-0.2cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.42\textwidth}
+            \centering
+            {\small\textbf{Indicadores}}\par\vspace{0.15cm}
+            \begin{tabla}{colspec = {X[l,m] Q[r,m,1.4cm] Q[r,m,1.6cm]},
+                          cells = {font=\scriptsize}, row{1} = {font=\scriptsize\bfseries},
+                          rowsep = 1.5pt, colsep = 3pt}
+                Indicador & Proyecto & Inversionista \\
+                TREMA & 22,1\,\% & 22,1\,\% \\
+                VAN & \$\,4.338.402 & \$\,6.550.823 \\
+                TIR & 29,0\,\% & 42,8\,\% \\
+                Recupero simple & 4,05 años & --- \\
+                Recupero descontado & 5,39 años & --- \\
+            \end{tabla}
+            \vspace{0.15cm}
+            
+        \end{column}
+        \begin{column}{0.55\textwidth}
+            \centering
+            {\small\textbf{Sensibilidad}}\par\vspace{0.15cm}
+            \begin{tabla}{colspec = {X[l,m] Q[r,m,1.45cm] Q[c,m,1.05cm] Q[c,m,1.05cm]},
+                          cells = {font=\scriptsize}, row{1} = {font=\scriptsize\bfseries},
+                          rowsep = 1.5pt, colsep = 3pt}
+                Escenario & VAN proy. & TIR proy. & TIR inv. \\
+                Caso base & \$\,4,34 M & 29,0\,\% & 42,8\,\% \\
+                Precio de \$\,150.000 & \$\,0,16 M & 22,3\,\% & 30,0\,\% \\
+                Precio de \$\,210.000 & \$\,8,51 M & 34,9\,\% & 54,4\,\% \\
+                Un suscriptor menos por año & \textcolor{rojo}{$-$\$\,0,72 M} & \textcolor{rojo}{20,9\,\%} & 26,6\,\% \\
+                Costos +20\,\% & \$\,0,20 M & 22,3\,\% & 27,8\,\% \\
+                Lanzamiento 6 meses tarde & \textcolor{rojo}{$-$\$\,1,16 M} & \textcolor{rojo}{20,1\,\%} & 25,5\,\% \\
+            \end{tabla}
+        \end{column}
+    \end{columns}
+    \idea{\small\textbf{Atractivo para el inversionista:} TIR de 29,0\,\% $>$ TREMA de 22,1\,\%, y VAN positivo.\\El riesgo está en la demanda y en los plazos.}
 \end{frame}
 
 % ===============================================================
 % 13. Próximos pasos
 % ===============================================================
+\tema{10}
 \begin{frame}{Próximos pasos}
-    % Noviembre y Diciembre lado a lado, con cuatro puntos cada uno para que
-    % los bloques queden de la misma altura. "En paralelo" abajo, a todo el ancho
-    % de los dos. Las columnas ocupan 0,99 (Beamer reparte el espacio sobrante
-    % entre ellas), y el bloque de abajo mide lo mismo para que los bordes coincidan
-    \vspace{-0.5cm}
-    \begin{columns}[T, totalwidth=0.99\textwidth]
-        \begin{column}{0.47\textwidth}
-            \begin{block}{Noviembre}
-                \begin{itemize}
-                    \item Seguir probando redes y estrategias.
-                    \item Combinar los mapas con los datos clínicos en un solo modelo.
-                    \item Ajustarlo para detectar al menos el 95\,\% de los queratoconos.
-                    \item Empezar la aplicación web.
-                \end{itemize}
-            \end{block}
-        \end{column}
-        \hspace{0.03\textwidth}
-        \begin{column}{0.47\textwidth}
-            \begin{block}{Diciembre}
-                \begin{itemize}
-                    \item Terminar la aplicación web.
-                    \item Conectar el modelo con la aplicación.
-                    \item Generar el informe con el resultado y el mapa de calor.
-                    \item Tener el prototipo funcionando de punta a punta.
-                \end{itemize}
-            \end{block}
-        \end{column}
-    \end{columns}
-    \vspace{0.3cm}
-    % Sin center: las columnas arrancan en el margen izquierdo, así que este
-    % bloque también, para que los bordes coincidan
-    \noindent\begin{minipage}{0.99\textwidth}
-        \begin{block}{En paralelo}
-            Avanzar con los trámites para conseguir los datos locales de validación.
-        \end{block}
-    \end{minipage}
+    % Dos cajas grises sin encabezado (la presentación es en diciembre, así que
+    % no se separan por mes): a la izquierda el modelo y a la derecha la web.
+    % Las dos tienen el mismo alto y "En paralelo" ocupa el ancho de ambas
+    \setlength{\fboxsep}{6pt}%
+    \noindent\colorbox{gris}{\parbox[t][3.75cm][t]{\dimexpr0.48\textwidth-12pt}{%
+        \begin{itemize}
+            \item Seguir probando redes y estrategias.
+            \item Combinar los mapas con los datos clínicos en un solo modelo.
+            \item Ajustarlo para detectar al menos el 95\,\% de los queratoconos.
+        \end{itemize}}}\hfill
+    \colorbox{gris}{\parbox[t][3.75cm][t]{\dimexpr0.48\textwidth-12pt}{%
+        \begin{itemize}
+            \item Culminar la aplicación web.
+            \item Validar la interconexión del modelo con la app.
+            \item Automatizar la generación del informe con el resultado y el mapa de calor.
+            \item Probar el prototipo completo.
+        \end{itemize}}}\par
+    \vspace{0.35cm}
+    \noindent\colorbox{gris}{\parbox{\dimexpr\textwidth-12pt}{%
+        \textbf{En paralelo:} avanzar con el convenio para conseguir los datos locales de validación.}}
 \end{frame}

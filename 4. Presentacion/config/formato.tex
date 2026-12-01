@@ -8,6 +8,7 @@
 \definecolor{verde}{HTML}{3E8E5E}
 \definecolor{gris}{HTML}{F1F1F1}
 \definecolor{rojo}{HTML}{B03A2E}
+\definecolor{azulunam}{HTML}{336699}  % azul del logo de la UNaM, para la carátula
 
 \setbeamercolor{frametitle}{fg=azul}
 \setbeamercolor{title}{fg=azul}
@@ -46,8 +47,33 @@
 }
 
 % Título de cada diapositiva con una línea debajo
+% Cada diapositiva pertenece a un tema del índice. \tema{07}{Fases y resultados}
+% fija el número que se dibuja en la pelota de todas las diapositivas que siguen.
+% El título de la diapositiva es el tema (igual que en el índice) y el subtítulo,
+% si lo hay, es lo propio de esa diapositiva:
+%   \begin{frame}{Fases y resultados}{Fase 1: revisión de los datos}
+\newcommand{\tema}[1]{\gdef\numtema{#1}}
+\tema{}
+
+% Pelota azul con el número del tema
+\newcommand{\pelota}[2][0.66cm]{%
+    \tikz[baseline=(n.base)]\node[circle, fill=azul, text=white, font=\small\bfseries,
+        inner sep=0pt, minimum size=#1] (n) {#2};}
+
+% Estilo A del prototipo: pelota a la izquierda, tema y subtítulo en gris en la misma línea
+\makeatletter
 \setbeamertemplate{frametitle}{%
-    \vspace{0.4em}\insertframetitle\par\vspace{0.2em}{\color{azul}\hrule height 0.6pt}}
+    \vspace{0.3em}%
+    \ifx\numtema\@empty\else\pelota{\numtema}\hspace{0.35em}\fi
+    \insertframetitle
+    \ifx\insertframesubtitle\@empty\else
+        {\color{gray}\normalsize\mdseries\enspace|\enspace\insertframesubtitle}%
+    \fi
+    % Etiqueta de estado (si la diapositiva la tiene) en la misma línea, a la derecha.
+    % Beamer arma el título después del cuerpo, así que \estado ya la dejó guardada
+    \ifx\estadoactual\@empty\else\hfill\estadoactual\global\let\estadoactual\@empty\fi\par
+    \vspace{0.2em}{\color{azul}\hrule height 0.6pt}}
+\makeatother
 
 % ---------------------------------------------------------------
 % Macros propias
@@ -66,17 +92,19 @@
     \textbf{PENDIENTE}\\ #1}}}
 
 % Estado de un resultado, como pide la consigna: alcanzado, en proceso o pendiente.
-% #1 = color, #2 = estado, #3 = objetivos que cubre. Se dibuja arriba a la derecha,
-% a la altura del título, sin ocupar lugar en el frame (necesita dos compilaciones).
+% #1 = color, #2 = estado, #3 = objetivos que cubre. No se dibuja acá: se guarda
+% y la plantilla del título la escribe a la derecha, sobre su misma línea base.
+\newcommand{\estadoactual}{}
 \newcommand{\estado}[3]{%
-    \begin{tikzpicture}[remember picture, overlay]
-        \node[anchor=north east, inner sep=0pt]
-            at ([xshift=-1cm, yshift=-0.32cm]current page.north east)
-            {\small\textcolor{gray}{#3}\enspace\fcolorbox{#1}{#1!10}{\textcolor{#1}{\textbf{#2}}}};
-    \end{tikzpicture}}
+    \gdef\estadoactual{{\small\mdseries\textcolor{gray}{#3}\enspace
+        \fcolorbox{#1}{#1!10}{\textcolor{#1}{\textbf{#2}}}}}}
 \newcommand{\alcanzado}[1]{\estado{verde}{Alcanzado}{#1}}
 \newcommand{\enproceso}[1]{\estado{azul}{En proceso}{#1}}
 \newcommand{\porhacer}[1]{\estado{gray}{Por empezar}{#1}}
+
+% Renglón del índice: número en azul y tema
+\newcommand{\temaindice}[2]{%
+    {\color{azul}\bfseries #1.}\enspace #2\par\vspace{0.32cm}}
 
 % Etiqueta de estado dentro de una tabla
 \newcommand{\etiq}[2]{\fcolorbox{#1}{#1!10}{\textcolor{#1}{\textbf{#2}}}}

@@ -5,7 +5,8 @@
 % ===============================================================
 % 1. El problema
 % ===============================================================
-\begin{frame}{El problema: detectar el queratocono a tiempo}
+\tema{01}
+\begin{frame}{El problema}{Detectar el queratocono a tiempo}
     % Beamer apoya el bloque de columnas sobre el margen izquierdo (no lo centra).
     % El \hspace* corre el texto hasta el borde de la caja de \idea.
     % totalwidth tiene que alcanzar para el corrimiento + las dos columnas:
@@ -33,7 +34,7 @@
     \idea{El problema no es la enfermedad, es detectarla a tiempo.}
 \end{frame}
 
-\begin{frame}{Qué mide el equipo}
+\begin{frame}{El problema}{Qué mide el equipo}
     \centering
     \resizebox{\linewidth}{!}{\input{img/esquema_parametros_cornea}}
 \end{frame}
@@ -41,6 +42,7 @@
 % ===============================================================
 % 2. Qué es KERALYTIX (diagrama de bloques general)
 % ===============================================================
+\tema{02}
 \begin{frame}{Qué es KERALYTIX}
     Una herramienta web que le da al oftalmólogo una segunda opinión sobre el estudio.
     \vspace{0.1cm}
@@ -67,6 +69,7 @@
 % ===============================================================
 % 3. Objetivos
 % ===============================================================
+\tema{03}
 \begin{frame}{Objetivos}
     \begin{block}{Objetivo general}
         \small Desarrollar un sistema de soporte a la decisión clínica, basado en IA sobre mapas corneales y datos clínicos,
@@ -83,9 +86,110 @@
 \end{frame}
 
 % ===============================================================
+% Justificación: tres razones del informe y el costo de los tratamientos
+% ===============================================================
+\tema{04}
+\begin{frame}{Justificación}
+    % [c]: el gráfico queda centrado en vertical respecto del texto
+    \begin{columns}[c, totalwidth=\textwidth]
+        \begin{column}{0.5\textwidth}
+            \small
+            {\color{azul}\bfseries 1. Accesible.} Usa los mapas que ya exportan los equipos de los centros. No hace falta comprar \textit{hardware}.\par\vspace{0.3cm}
+            {\color{azul}\bfseries 2. Independiente del fabricante.} Recibe los mapas como imágenes. El \textit{software} de las marcas solo funciona con sus propios equipos.\par\vspace{0.3cm}
+            {\color{azul}\bfseries 3. Necesidad local.} ``Antes teníamos un caso por año, ahora son tres por mes'', según un oftalmólogo de Oberá. Los equipos están en pocas ciudades y no hay una herramienta nacional para queratocono.
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            {\small\bfseries Costo de cada práctica}\par
+            {\scriptsize\color{gray} millones de pesos, octubre de 2025\par}\vspace{0.1cm}
+            % Verde = diagnóstico, rojo = tratamiento
+            {\scriptsize\textcolor{verde}{$\blacksquare$} Diagnóstico\quad\textcolor{rojo!75}{$\blacksquare$} Tratamiento\par}\vspace{0.15cm}
+            % Barras a escala: 14,7 millones = 5,3 cm. El tramo claro es el rango del precio
+            \begin{tikzpicture}[x=0.36cm, y=1cm, font=\scriptsize]
+                \node[anchor=south west, inner sep=1pt] at (0,2.15) {Topografía de ambos ojos};
+                \fill[verde!80] (0,1.8) rectangle (0.15,2.1);
+                \node[anchor=west] at (0.3,1.95) {0,15};
+                \node[anchor=south west, inner sep=1pt] at (0,1.15) {\textit{Cross-linking} o anillos, por ojo};
+                \fill[rojo!75] (0,0.8) rectangle (2.9,1.1);
+                \fill[rojo!30] (2.9,0.8) rectangle (3.2,1.1);
+                \node[anchor=west] at (3.3,0.95) {2,9 a 3,2};
+                \node[anchor=south west, inner sep=1pt] at (0,0.15) {Trasplante de córnea, por ojo};
+                \fill[rojo!75] (0,-0.2) rectangle (9.2,0.1);
+                \fill[rojo!30] (9.2,-0.2) rectangle (14.7,0.1);
+                \node[anchor=west] at (9.4,-0.05) {9,2 a 14,7};
+            \end{tikzpicture}\par\vspace{0.2cm}
+            % 2,9 / 0,15 = 19,3 y 14,7 / 0,15 = 98
+            {\footnotesize Tratar cuesta entre \textbf{20 y casi 100 veces} más que diagnosticar.\par}
+        \end{column}
+    \end{columns}
+    \idea{\small Detectar a tiempo permite indicar el \textit{cross-linking} y evitar o retrasar el trasplante.}
+\end{frame}
+
+% ===============================================================
+% Marco teórico: de la medición al informe, con las normas como
+% marco que envuelve las tres etapas
+% ===============================================================
+% Caja de una etapa: alto fijo y texto arriba, para que los tres títulos
+% queden a la misma altura. #1 = título, #2 = contenido
+\newcommand{\etapamarco}[2]{%
+    \parbox[t][3.5cm][t]{3.75cm}{\raggedright\hyphenpenalty=10000
+        {\small\bfseries #1\par}\vspace{0.2cm}
+        \fontsize{8}{10}\selectfont #2}}
+\tema{05}
+\begin{frame}{Marco teórico}
+    \vspace{-0.3cm}
+    \begin{center}
+        % Ancho: 3 x (3,75 + 2 x 0,18) + 2 x 0,42 + 2 x 0,25 = 13,67 cm
+        \begin{tikzpicture}[node distance=0.42cm,
+                            etapa/.style={draw=azul, fill=white, inner sep=5pt},
+                            rotulo/.style={font=\footnotesize\bfseries, text=gray,
+                                           text height=1.6ex, text depth=0.4ex}]
+            \node[etapa] (fis) {\etapamarco{Principios físicos}{%
+                Orbscan: barrido con hendidura de luz y disco de Placido.\par\vspace{3pt}
+                Tomógrafos de Scheimpflug (Pentacam, Sirius): fotografían la córnea en cortes.\par\vspace{3pt}
+                Cuatro mapas: curvatura, elevación anterior y posterior, y espesor.}};
+            \node[etapa, fill=azul!15, very thick, right=of fis] (alg) {\etapamarco{Algoritmos}{%
+                Redes convolucionales (CNN) con aprendizaje por transferencia: ResNet50.\par\vspace{3pt}
+                Fusión conjunta: una rama para los mapas y otra para los datos clínicos.\par\vspace{3pt}
+                Grad-CAM: mapa de calor con las zonas que influyeron.}};
+            \node[etapa, draw=verde, right=of alg] (tec) {\etapamarco{Bases tecnológicas}{%
+                Python y Google Colab para entrenar el modelo.\par\vspace{3pt}
+                React para la página y FastAPI para el servidor.\par\vspace{3pt}
+                Publicación en un servidor virtual (VPS), con acceso por suscripción.}};
+            \draw[flecha] (fis) -- (alg);
+            \draw[flecha] (alg) -- (tec);
+            % Rótulos con alto y profundidad fijos, para que queden alineados
+            \node[rotulo, above=0.1cm of fis] (rot) {Cómo se mide};
+            \node[rotulo, above=0.1cm of alg] {Cómo se analiza};
+            \node[rotulo, above=0.1cm of tec] {Cómo se entrega};
+            % Normas: a todo el ancho del marco gris
+            \node[below=0.3cm of alg, text width=13cm, align=center, font=\scriptsize] (nor)
+                {\textbf{Normas y estándares:} \textit{software} como producto médico (IMDRF) · ANMAT: Disp. 9688/2019 y 2318/2002 $\rightarrow$ Clase II · Ley 25.326 de protección de datos personales · Sistema ABCD de Belin (clasificación clínica)};
+            \begin{scope}[on background layer]
+                \node[draw=gray!60, dashed, fill=gris, inner sep=0.25cm, fit=(fis)(alg)(tec)(nor)(rot)] {};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% ===============================================================
+% Metodología (esquema copiado del informe)
+% ===============================================================
+\tema{06}
+\begin{frame}{Metodología}
+    La propuesta se basa en la metodología \textbf{CRISP-DM}, un proceso estándar para proyectos de datos, combinada con un \textbf{desarrollo incremental}. El proyecto avanza en ciclos y no en cascada.
+    \vspace{0.35cm}
+    \begin{center}
+        \resizebox{\linewidth}{!}{\input{img/esquema_metodologia}}
+    \end{center}
+    \vspace{0.1cm}
+\end{frame}
+
+% ===============================================================
 % 4. Fases y estado actual
 % ===============================================================
-\begin{frame}{Fases del proyecto y estado actual}
+\tema{07}
+\begin{frame}{Fases y resultados}{Estado actual}
     \begin{center}
         \begin{tikzpicture}[x=1.9cm, y=1cm]
             % Meses
@@ -96,20 +200,20 @@
             \node[anchor=east, font=\small, align=right] at (-0.1,2.5) {Fase 1: comprensión y\\selección de datos};
             \fill[azul!70] (1,1.2) rectangle (4,1.8);
             \node[anchor=east, font=\small] at (-0.1,1.5) {Fase 2: modelado};
-            \fill[gray!40] (3,0.2) rectangle (5,0.8);
+            \fill[azul!70] (3,0.2) rectangle (5,0.8);
             \node[anchor=east, font=\small] at (-0.1,0.5) {Fase 3: aplicación web};
             % Objetivos que cubre cada fase
             \node[font=\scriptsize, text=white] at (0.5,2.5) {Obj. 1};
             \node[font=\scriptsize, text=white] at (2.5,1.5) {Obj. 2 y 3};
-            \node[font=\scriptsize] at (4,0.5) {Obj. 4};
-            % Hoy
-            \draw[rojo, very thick, dashed] (3.3,0) -- (3.3,3.05);
-            \node[rojo, font=\footnotesize\bfseries, anchor=south] at (3.3,-0.55) {hoy};
+            % Corrido a la derecha de la línea de hoy, para que no se tapen
+            \node[font=\scriptsize, text=white] at (4.5,0.5) {Obj. 4};
+            % Hoy: 2 de diciembre, en el límite entre noviembre y diciembre
+            \draw[rojo, very thick, dashed] (4,0) -- (4,3.05);
+            \node[rojo, font=\footnotesize\bfseries, anchor=south] at (4,-0.55) {hoy};
         \end{tikzpicture}
     \end{center}
     \vspace{0.1cm}
     \centering
     {\small\textcolor{verde}{\textbf{$\blacksquare$}} Terminada \quad
-     \textcolor{azul}{\textbf{$\blacksquare$}} En curso \quad
-     \textcolor{gray!60}{\textbf{$\blacksquare$}} Por empezar}
+     \textcolor{azul}{\textbf{$\blacksquare$}} En curso}
 \end{frame}

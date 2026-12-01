@@ -25,8 +25,9 @@ Sigue la plantilla de las presentaciones de IdS2 y PDS: colores, pie de página 
 | `config/formato.tex` | Colores, pie de página, título de cada diapositiva y macros |
 | `config/datos.tex` | Título, autores, institución y fecha de la portada |
 | `config/tikz.tex` | Estilos `caja` y `flecha` para los diagramas |
-| `partes/` | `00-portada`, `01-proyecto`, `02-resultados`, `03-balance`, `04-final` y `anexo` (diapositivas de respaldo) |
-| `img/` | Logos, figuras del EDA y esquemas TikZ, como el de parámetros corneales copiado del informe |
+| `partes/` | `00-portada` (con el índice), `01-proyecto`, `02-resultados`, `03-balance` (con el estudio financiero) y `04-final` (preguntas y agradecimientos) |
+| `img/` | Logos, figuras del EDA y del estudio financiero, y esquemas TikZ copiados del informe (parámetros corneales y metodología) |
+| `prototipo/` | Variantes descartables de la carátula (A y C). Se eligió la A; la carpeta no se incluye en `main.tex` y se puede borrar |
 | `Guion/guion.md` | Qué decir en cada diapositiva y cuánto tiempo darle |
 | `.latexmkrc` | Salida `Presentacion.pdf`, auxiliares en `build/` |
 

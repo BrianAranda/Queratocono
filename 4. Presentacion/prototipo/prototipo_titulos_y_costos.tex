@@ -1,0 +1,252 @@
+% LTeX: enabled=false
+% =====================================================================
+% PROTOTIPO DESCARTABLE - no forma parte de la presentación.
+% Preguntas:
+%  (1) ¿Cómo mostrar en cada filmina el número y el tema del índice?
+%      Tres estilos de título (A, B, C), cada uno sobre dos filminas reales.
+%  (2) ¿Cómo distinguir diagnóstico de tratamiento en "Costo de cada práctica"?
+%      Tres versiones del gráfico (A, B, C) dentro de la filmina de Justificación.
+% Compilar desde "4. Presentacion":
+%   pdflatex -output-directory=prototipo/build prototipo/prototipo_titulos_y_costos.tex  (dos veces)
+% =====================================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+\input{config/packages}
+\input{config/formato}
+\input{config/datos}
+
+\newcommand{\variante}[1]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south east, fill=rojo, text=white, font=\tiny\bfseries, inner sep=2.5pt]
+            at ([xshift=-2pt, yshift=0.55cm]current page.south east) {PROTOTIPO · #1};
+    \end{tikzpicture}}
+
+% Pelota con el número del tema, del mismo azul que los números del índice
+\newcommand{\pelota}[2][0.72cm]{%
+    \tikz[baseline=(n.base)]\node[circle, fill=azul, text=white, font=\small\bfseries,
+        inner sep=0pt, minimum size=#1] (n) {#2};}
+
+% Tema actual (número y nombre, tal como figuran en el índice)
+\newcommand{\tema}[2]{\gdef\numtema{#1}\gdef\nombretema{#2}}
+
+% Dos filminas de muestra: una sin estado y otra con estado arriba a la derecha.
+% #1 = título, #2 = subtítulo (según el estilo, uno u otro es el tema)
+\newcommand{\muestras}[4]{%
+    \tema{01}{El problema}
+    \begin{frame}{#1}{#2}
+        \variante{#3}
+        \centering
+        \resizebox{0.92\linewidth}{!}{\input{img/esquema_parametros_cornea}}
+    \end{frame}
+    \tema{07}{Fases y resultados}
+    \begin{frame}{#4}{Fase 1: revisión de los datos}
+        \variante{#3}
+        \begin{columns}[T]
+            \begin{column}{0.52\textwidth}
+                \centering\includegraphics[width=\linewidth]{eda/eda_clases.pdf}
+            \end{column}
+            \begin{column}{0.44\textwidth}
+                \vspace{0.75cm}\footnotesize
+                \textbf{Puntos positivos}
+                \begin{itemize}
+                    \item No faltan datos ni imágenes de ningún paciente.
+                    \item Los ojos de un mismo paciente nunca quedan repartidos entre entrenamiento y prueba.
+                \end{itemize}
+                \textbf{Puntos a tratar}
+                \begin{itemize}
+                    \item 46 ojos medidos más de una vez.
+                    \item Un código de paciente mal escrito.
+                \end{itemize}
+            \end{column}
+        \end{columns}
+        \alcanzado{Objetivo 1}
+    \end{frame}}
+
+\begin{document}
+
+% =====================================================================
+% TÍTULO A: pelota a la izquierda + tema del índice como título;
+% el nombre propio de la filmina sigue en gris en la misma línea
+% =====================================================================
+\setbeamertemplate{frametitle}{%
+    \vspace{0.4em}\pelota{\numtema}\hspace{0.35em}\insertframetitle
+    {\color{gray}\large\mdseries\enspace|\enspace\insertframesubtitle}\par
+    \vspace{0.2em}{\color{azul}\hrule height 0.6pt}}
+\muestras{El problema}{Qué mide el equipo}{Título A - pelota a la izquierda, detalle en gris}{Fases y resultados}
+
+% =====================================================================
+% TÍTULO B: tema del índice como título y detalle debajo, más chico;
+% la pelota va arriba a la derecha (el estado se corre a su izquierda)
+% =====================================================================
+\setbeamertemplate{frametitle}{%
+    \vspace{0.3em}\insertframetitle\par
+    {\color{gray}\normalsize\mdseries\insertframesubtitle\par}
+    \vspace{0.15em}{\color{azul}\hrule height 0.6pt}
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north east] at ([xshift=-0.5cm, yshift=-0.25cm]current page.north east)
+            {\pelota[0.85cm]{\numtema}};
+    \end{tikzpicture}}
+\renewcommand{\estado}[3]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north east, inner sep=0pt]
+            at ([xshift=-1.6cm, yshift=-0.45cm]current page.north east)
+            {\small\textcolor{gray}{#3}\enspace\fcolorbox{#1}{#1!10}{\textcolor{#1}{\textbf{#2}}}};
+    \end{tikzpicture}}
+\muestras{El problema}{Qué mide el equipo}{Título B - pelota arriba a la derecha, detalle debajo}{Fases y resultados}
+
+% =====================================================================
+% TÍTULO C: renglón chico arriba con pelota y tema del índice;
+% el título grande es el nombre propio de la filmina
+% =====================================================================
+\setbeamertemplate{frametitle}{%
+    \vspace{0.25em}{\pelota[0.5cm]{\scriptsize\numtema}\hspace{0.3em}\color{gray}\footnotesize\mdseries\MakeUppercase{\nombretema}\par}
+    \vspace{0.1em}\insertframetitle\par
+    \vspace{0.2em}{\color{azul}\hrule height 0.6pt}}
+\renewcommand{\estado}[3]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north east, inner sep=0pt]
+            at ([xshift=-1cm, yshift=-0.32cm]current page.north east)
+            {\small\textcolor{gray}{#3}\enspace\fcolorbox{#1}{#1!10}{\textcolor{#1}{\textbf{#2}}}};
+    \end{tikzpicture}}
+\tema{01}{El problema}
+\begin{frame}{Qué mide el equipo}
+    \variante{Título C - tema arriba en chico, título propio grande}
+    \centering
+    \resizebox{0.92\linewidth}{!}{\input{img/esquema_parametros_cornea}}
+\end{frame}
+\tema{07}{Fases y resultados}
+\begin{frame}{Fase 1: revisión de los datos}
+    \variante{Título C - tema arriba en chico, título propio grande}
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \centering\includegraphics[width=\linewidth]{eda/eda_clases.pdf}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \vspace{0.75cm}\footnotesize
+            \textbf{Puntos positivos}
+            \begin{itemize}
+                \item No faltan datos ni imágenes de ningún paciente.
+                \item Los ojos de un mismo paciente nunca quedan repartidos entre entrenamiento y prueba.
+            \end{itemize}
+            \textbf{Puntos a tratar}
+            \begin{itemize}
+                \item 46 ojos medidos más de una vez.
+                \item Un código de paciente mal escrito.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \alcanzado{Objetivo 1}
+\end{frame}
+
+% =====================================================================
+% GRÁFICO DE COSTOS (con el título A, para que se vea en contexto)
+% =====================================================================
+\setbeamertemplate{frametitle}{%
+    \vspace{0.4em}\pelota{\numtema}\hspace{0.35em}\insertframetitle\par
+    \vspace{0.2em}{\color{azul}\hrule height 0.6pt}}
+\tema{04}{Justificación}
+
+% Texto de la izquierda, igual en las tres
+\newcommand{\razones}{%
+    \small
+    {\color{azul}\bfseries 1. Accesible.} Usa los mapas que ya exportan los equipos de los centros. No hace falta comprar \textit{hardware}.\par\vspace{0.3cm}
+    {\color{azul}\bfseries 2. Independiente del fabricante.} Recibe los mapas como imágenes. El \textit{software} de las marcas solo funciona con sus propios equipos.\par\vspace{0.3cm}
+    {\color{azul}\bfseries 3. Necesidad local.} ``Antes teníamos un caso por año, ahora son tres por mes'', según un oftalmólogo de Oberá. Los equipos están en pocas ciudades y no hay una herramienta nacional para queratocono.}
+
+% ---------------------------------------------------------------------
+% COSTOS A: dos grupos con una llave a la izquierda
+% ---------------------------------------------------------------------
+\begin{frame}{Justificación}
+    \variante{Costos A - grupos con llave}
+    \begin{columns}[c, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}\razones\end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            {\small\bfseries Costo de cada práctica}\par
+            {\scriptsize\color{gray} millones de pesos, octubre de 2025\par}\vspace{0.15cm}
+            \begin{tikzpicture}[x=0.33cm, y=1cm, font=\scriptsize]
+                % Diagnóstico
+                \node[anchor=south west, inner sep=1pt] at (0,2.35) {Topografía de ambos ojos};
+                \fill[verde!70] (0,2.0) rectangle (0.15,2.3);
+                \node[anchor=west] at (0.3,2.15) {0,15};
+                \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, verde]
+                    (-0.6,2.75) -- (-0.6,1.95);
+                \node[anchor=east, text=verde, font=\scriptsize\bfseries, align=right] at (-1.2,2.35) {Diagnóstico};
+                % Tratamientos
+                \node[anchor=south west, inner sep=1pt] at (0,1.15) {\textit{Cross-linking} o anillos, por ojo};
+                \fill[rojo!50] (0,0.8) rectangle (2.9,1.1);
+                \fill[rojo!25] (2.9,0.8) rectangle (3.2,1.1);
+                \node[anchor=west] at (3.3,0.95) {2,9 a 3,2};
+                \node[anchor=south west, inner sep=1pt] at (0,0.15) {Trasplante de córnea, por ojo};
+                \fill[rojo!80] (0,-0.2) rectangle (9.2,0.1);
+                \fill[rojo!35] (9.2,-0.2) rectangle (14.7,0.1);
+                \node[anchor=west] at (9.4,-0.05) {9,2 a 14,7};
+                \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, rojo]
+                    (-0.6,1.55) -- (-0.6,-0.25);
+                \node[anchor=east, text=rojo, font=\scriptsize\bfseries, align=right] at (-1.2,0.65) {Tratamiento};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \idea{\small Detectar a tiempo permite indicar el \textit{cross-linking} y evitar o retrasar el trasplante.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% COSTOS B: aclaración entre paréntesis en cada barra
+% ---------------------------------------------------------------------
+\begin{frame}{Justificación}
+    \variante{Costos B - aclaración entre paréntesis}
+    \begin{columns}[c, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}\razones\end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            {\small\bfseries Costo de cada práctica}\par
+            {\scriptsize\color{gray} millones de pesos, octubre de 2025\par}\vspace{0.15cm}
+            \begin{tikzpicture}[x=0.36cm, y=1cm, font=\scriptsize]
+                \node[anchor=south west, inner sep=1pt] at (0,2.15) {Topografía de ambos ojos \textcolor{verde}{\textbf{(diagnóstico)}}};
+                \fill[verde!70] (0,1.8) rectangle (0.15,2.1);
+                \node[anchor=west] at (0.3,1.95) {0,15};
+                \node[anchor=south west, inner sep=1pt] at (0,1.15) {\textit{Cross-linking} o anillos, por ojo \textcolor{rojo}{\textbf{(tratamiento)}}};
+                \fill[azul!70] (0,0.8) rectangle (2.9,1.1);
+                \fill[azul!30] (2.9,0.8) rectangle (3.2,1.1);
+                \node[anchor=west] at (3.3,0.95) {2,9 a 3,2};
+                \node[anchor=south west, inner sep=1pt] at (0,0.15) {Trasplante de córnea, por ojo \textcolor{rojo}{\textbf{(tratamiento)}}};
+                \fill[rojo!70] (0,-0.2) rectangle (9.2,0.1);
+                \fill[rojo!30] (9.2,-0.2) rectangle (14.7,0.1);
+                \node[anchor=west] at (9.4,-0.05) {9,2 a 14,7};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \idea{\small Detectar a tiempo permite indicar el \textit{cross-linking} y evitar o retrasar el trasplante.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% COSTOS C: dos colores con leyenda y una cifra que resume la diferencia
+% ---------------------------------------------------------------------
+\begin{frame}{Justificación}
+    \variante{Costos C - leyenda de color y cuántas veces más}
+    \begin{columns}[c, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}\razones\end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            {\small\bfseries Costo de cada práctica}\par
+            {\scriptsize\color{gray} millones de pesos, octubre de 2025\par}\vspace{0.1cm}
+            {\scriptsize\textcolor{verde}{$\blacksquare$} Diagnóstico\quad\textcolor{rojo!75}{$\blacksquare$} Tratamiento\par}\vspace{0.15cm}
+            \begin{tikzpicture}[x=0.36cm, y=1cm, font=\scriptsize]
+                \node[anchor=south west, inner sep=1pt] at (0,2.15) {Topografía de ambos ojos};
+                \fill[verde!80] (0,1.8) rectangle (0.15,2.1);
+                \node[anchor=west] at (0.3,1.95) {0,15};
+                \node[anchor=south west, inner sep=1pt] at (0,1.15) {\textit{Cross-linking} o anillos, por ojo};
+                \fill[rojo!75] (0,0.8) rectangle (2.9,1.1);
+                \fill[rojo!30] (2.9,0.8) rectangle (3.2,1.1);
+                \node[anchor=west] at (3.3,0.95) {2,9 a 3,2};
+                \node[anchor=south west, inner sep=1pt] at (0,0.15) {Trasplante de córnea, por ojo};
+                \fill[rojo!75] (0,-0.2) rectangle (9.2,0.1);
+                \fill[rojo!30] (9.2,-0.2) rectangle (14.7,0.1);
+                \node[anchor=west] at (9.4,-0.05) {9,2 a 14,7};
+            \end{tikzpicture}\par\vspace{0.2cm}
+            {\footnotesize Tratar cuesta entre \textbf{20 y casi 100 veces} más que diagnosticar.\par}
+        \end{column}
+    \end{columns}
+    \idea{\small Detectar a tiempo permite indicar el \textit{cross-linking} y evitar o retrasar el trasplante.}
+\end{frame}
+
+\end{document}

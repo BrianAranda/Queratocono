@@ -1,13 +1,51 @@
 % LTeX: enabled=false
 % Portada (los datos están en config/datos.tex)
 
-\begin{frame}[plain]
+% UNaM y FI en las esquinas superiores, alineados por su centro. Las alturas
+% (0,75 y 1 cm) igualan el alto de las letras de ambos logos.
+% Al centro, isotipo y nombre de KERALYTIX, uno al lado del otro.
+% Los dos logos institucionales y el nombre van en el azul del logo de la UNaM.
+\begin{frame}[plain, t]
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=west] at ([xshift=0.9cm, yshift=-1.05cm]current page.north west)
+            {\includegraphics[height=0.75cm]{logo_unam_color.png}};
+        \node[anchor=east] at ([xshift=-0.9cm, yshift=-1.05cm]current page.north east)
+            {\includegraphics[height=1cm]{logo_fi_unam_color.png}};
+    \end{tikzpicture}\par
     \centering
-    \includegraphics[height=1.4cm]{Logo_UNaM.png}\hspace{1cm}%
-    \includegraphics[height=1.4cm]{logotipo_solo.png}\par\vspace{0.6cm}
-    {\usebeamercolor[fg]{title}\LARGE\bfseries\inserttitle\par}\vspace{0.3cm}
-    {\large\insertsubtitle\par}\vspace{0.6cm}
-    {\normalsize Grupo N.º 7: \insertauthor\par}\vspace{0.15cm}
+    \vspace*{1.9cm}
+    \raisebox{-0.5\height}{\includegraphics[height=1.3cm]{logotipo_solo.png}}%
+    \hspace{0.35cm}%
+    \raisebox{-0.5\height}{\color{azulunam}\fontsize{26}{28}\selectfont\bfseries\inserttitle}\par
+    \vspace{0.45cm}
+    {\large\insertsubtitle\par}\vspace{0.5cm}
+    {\normalsize Integrantes: \insertauthor\par}\vspace{0.15cm}
     {\small Docente tutor: Ing. Krujoski, Matias Gabriel\par}\vspace{0.3cm}
     {\small\color{gray}\insertinstitute\par\insertdate\par}
+\end{frame}
+
+% Índice de los temas. Se arma a mano porque las secciones de Beamer
+% agrupan varias diapositivas y no coinciden con lo que se presenta.
+% Cada nombre es el título de sus diapositivas, y el número es el de su pelota
+% (\tema{...} en cada parte)
+\begin{frame}{Contenidos}
+    \vspace{0.2cm}
+    % 0,06 de corrimiento + 0,44 + 0,44 = 0,94
+    \begin{columns}[T, totalwidth=0.96\textwidth]
+        \hspace*{0.06\textwidth}
+        \begin{column}{0.44\textwidth}
+            \temaindice{01}{El problema}
+            \temaindice{02}{Qué es KERALYTIX}
+            \temaindice{03}{Objetivos}
+            \temaindice{04}{Justificación}
+            \temaindice{05}{Marco teórico}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \temaindice{06}{Metodología}
+            \temaindice{07}{Fases y resultados}
+            \temaindice{08}{Seguimiento de objetivos}
+            \temaindice{09}{Estudio financiero}
+            \temaindice{10}{Próximos pasos}
+        \end{column}
+    \end{columns}
 \end{frame}
