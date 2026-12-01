@@ -32,9 +32,11 @@ Hoy ocupa 18 páginas (de la 39 a la 56). El marco teórico ocupa 5.
 
 ### Resultados (los dos)
 
-- [ ] Seguir construyendo el apartado de resultados. La sección "Análisis de modelos y resultados preliminares" (páginas 29 a 38) ya existe. Falta revisar si los resultados son demasiado optimistas, como anotó Fabricio en su commit.
-- [ ] Definir si el capítulo se sigue llamando "Desarrollo" o pasa a "Resultados". Era un comentario del TP2 que sigue abierto.
-- [ ] Escribir el capítulo de Conclusiones. Hoy solo tiene la sección Líneas futuras.
+- [x] Seguir construyendo el apartado de resultados. La sección "Análisis de modelos y resultados preliminares" (páginas 29 a 38) ya existe. Falta revisar si los resultados son demasiado optimistas, como anotó Fabricio en su commit.
+- [x] Definir si el capítulo se sigue llamando "Desarrollo" o pasa a "Resultados". Era un comentario del TP2 que sigue abierto.
+- [x] Escribir el capítulo de Conclusiones. Hoy solo tiene la sección Líneas futuras.
+
+  **Aplicado:** se agregó el capítulo Resultados (evaluación interna, prototipo web con capturas, correspondencia entre objetivos y resultados y alcance de los resultados) y se separó de Desarrollo lo que es método. Desarrollo suma la sección Aplicación web. Las Conclusiones tienen siete párrafos. Queda por definir con Fabricio si se informa la corrida con el 20 % de los pacientes o la corrida completa que se usó en la presentación.
 
 ## 2. Correcciones puntuales del texto (Brian)
 

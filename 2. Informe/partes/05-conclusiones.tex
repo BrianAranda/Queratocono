@@ -1,7 +1,19 @@
 \phantomsection
 \chapter{Conclusiones}
 
-    % Pendiente: conclusiones del trabajo
+    Este trabajo planteó KERALYTIX, un sistema de soporte a la decisión clínica que combina mapas de tomografía corneal y variables clínicas para ayudar a detectar el queratocono en etapas tempranas, con una explicación visual de cada resultado. A lo largo del PFI se avanzó en los cuatro objetivos específicos. El primero está alcanzado y los otros tres están en proceso, con el modelado en etapa de finalización.
+
+    El análisis exploratorio mostró que CornOrb es adecuado como punto de partida. Tiene una partición por paciente sin fugas de información, y los ojos normales y con queratocono se diferencian con claridad en el K~max, el espesor mínimo, el astigmatismo y la asfericidad. El análisis también permitió detectar y corregir las mediciones repetidas, un código de paciente mal escrito y los valores imposibles antes de entrenar.
+
+    En el modelado, las redes preentrenadas con fotografías comunes se adaptaron bien a los mapas corneales. Con el 20\,\% de los pacientes, la fusión de los cuatro mapas detectó 21 de 23 queratoconos sin falsos positivos, levemente por encima del modelo con variables clínicas. La diferencia es chica, y eso respalda la decisión de combinar ambas fuentes en una fusión conjunta, que es el paso pendiente para completar el modelo multimodal. Estos valores son altos y hay que leerlos con cautela. El \textit{dataset} distingue solo entre ojos normales y con queratocono, la muestra de prueba es chica y todos los estudios vienen de un mismo equipo y de una misma población. Por eso todavía no permiten afirmar que el modelo detecte los casos subclínicos, que son los más difíciles.
+
+    La explicabilidad resultó útil más allá de mostrar el resultado al médico. Grad-CAM confirmó que en los queratoconos el modelo mira la zona deformada de la córnea, y también mostró que en algunos ojos normales acierta mirando fuera de ella. Ese hallazgo no aparece en las métricas y orienta las correcciones de la etapa de finalización, como tapar los valores impresos y lo que queda fuera de la córnea.
+
+    El prototipo de la aplicación web reproduce el flujo completo previsto para el oftalmólogo, desde la carga del estudio hasta el informe con la probabilidad, el mapa de calor y la reconstrucción tridimensional de la córnea. Falta integrarlo con la versión final del modelo y desplegarlo en el servidor.
+
+    El estudio financiero indica que el proyecto es viable. Con una suscripción de \$\,180.000 mensuales y dos créditos del Fondo de Crédito Misiones, el VAN del proyecto es positivo (\$\,4.338.402) y la TIR (29,0\,\%) supera la TREMA (22,1\,\%). Ese margen depende del ritmo de captación de suscriptores, porque una demora de seis meses en el lanzamiento o un suscriptor menos por año vuelven negativo el VAN.
+
+    Para pasar del prototipo a una herramienta de uso clínico falta validar el modelo con estudios de pacientes de la región y adaptarlo al \Pentacam{}, el equipo de los centros locales. La solicitud de esos estudios ya está en trámite. Esa validación, junto con la inscripción ante la ANMAT, forma parte de las líneas futuras que se detallan a continuación.
 
 \phantomsection
 \section{Líneas futuras}
@@ -18,5 +30,5 @@
 
         \item La adaptación del modelo al \Pentacam{}, el equipo más común en los centros de la provincia, y luego a otros equipos como el \Sirius{}. Depende de obtener sus archivos de exportación. Para llevar los mapas de distintos fabricantes a un formato común se puede usar un modelo de visión artificial como YOLOv8~\cite{yolov8}, que detecta y recorta las regiones de interés de cada exportación antes de pasarlas al modelo.
 
-        \item La inscripción de KERALYTIX como producto médico ante la ANMAT y su lanzamiento comercial, cuya planificación se desarrolla en el capítulo Estudio financiero.
+        \item La inscripción de KERALYTIX como producto médico ante la ANMAT y su lanzamiento comercial, que se planifican en el capítulo Estudio financiero.
     \end{itemize}

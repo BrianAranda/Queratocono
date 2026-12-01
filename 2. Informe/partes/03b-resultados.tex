@@ -1,0 +1,234 @@
+\newpage
+\phantomsection
+\chapter{Resultados}
+
+    Este capítulo presenta lo obtenido en el PFI. Los resultados del modelo surgen de una evaluación interna sobre el \textit{dataset} público CornOrb, con el 20\,\% de los pacientes y el esquema de evaluación descrito en el capítulo Desarrollo. Describen el comportamiento del modelo sobre esos datos y no constituyen una validación clínica (ver Alcance y limitaciones).
+
+    El modelado se encuentra en etapa de finalización. Quedan partes pendientes por inconvenientes detectados en esta etapa, que se están corrigiendo, y por eso los valores pueden cambiar en la versión final del modelo. Esas partes se detallan al final del capítulo.
+
+\phantomsection
+\section{Desempeño de los modelos}
+
+    \phantomsection
+    \subsection{Modelo de referencia con datos clínicos}
+
+        La regresión logística con las 13 variables clínicas alcanzó un AUC OOF de 0,993. En test obtuvo un AUC de 0,966 (IC 95\,\% de 0,887 a 1,000) y detectó 20 de 23 queratoconos, con una sensibilidad de 0,870 (IC 95\,\% de 0,679 a 0,955) y ningún falso positivo. Los mayores pesos estandarizados fueron los del astigmatismo (\textminus{}1,97), el K~max (1,72), el espesor mínimo (\textminus{}1,48) y la edad (\textminus{}1,48). Es una referencia exigente, porque el \Orbscan{} calcula esas variables a partir de los mismos mapas.
+
+    \phantomsection
+    \subsection{Redes base preentrenadas}
+
+        La Tabla~\ref{tabla:auc_oof} resume el AUC OOF de cada red y mapa, y la Figura~\ref{fig:matrices} muestra las matrices de confusión en test. Cada celda de las matrices indica cuántos de los 23 ojos de una clase real (filas) cayeron en cada clase predicha (columnas). QC abrevia queratocono, la última fila corresponde al ajuste fino y el recuadro grueso marca el modelo elegido. En las tres redes, la paquimetría fue el mapa más débil, con un AUC OOF de entre 0,933 y 0,960 y de 1 a 6 falsos positivos en test. Los demás mapas superaron 0,96. La fusión tuvo el mejor AUC OOF en las tres redes. En test, las tres fusiones detectaron 21 de 23 queratoconos, con una sensibilidad de 0,913 (IC 95\,\% de 0,732 a 0,976), y no tuvieron falsos positivos. El axial y el posterior de EfficientNet-B7 acertaron solos los 46 ojos del test, aunque en validación quedaron por debajo de la fusión (0,998 y 0,984). Esto se debe a que el promedio simple mezcla a los mapas más informativos con los más débiles, en particular con la paquimetría.
+
+        \begin{table}[!htbp] \centering \setstretch{1.1}
+        \begin{talltblr}[
+            caption = {AUC OOF de cada red base y mapa},
+            label = tabla:auc_oof
+            ]{
+                colspec = {X[l,m] Q[c,m,2.3cm] Q[c,m,2.3cm] Q[c,m,2.3cm] Q[c,m,2.3cm]},
+                cells = {font=\small},
+                row{1} = {bg=gray!15, font=\small\bfseries, halign=c},
+                cell{6}{3} = {font=\small\bfseries},
+                hlines, vlines,
+                rowsep = 1pt, colsep = 5pt
+            }
+
+            Mapa & MobileNetV2 & ResNet50 & EfficientNet-B7 & ResNet50 con FT \\
+
+            Elevación anterior & 0,9893 & 0,9932 & 0,9876 & 0,9930 \\
+
+            Curvatura axial & 0,9947 & 0,9655 & 0,9978 & 0,9838 \\
+
+            Paquimetría & 0,9471 & 0,9331 & 0,9602 & 0,9383 \\
+
+            Elevación posterior & 0,9780 & 0,9928 & 0,9842 & 0,9873 \\
+
+            Fusión de los 4 mapas & 0,9976 & 0,9986 & 0,9986 & 0,9972 \\
+
+        \end{talltblr}
+        \end{table}
+
+        \begin{figure}[!htbp] \centering
+            \includegraphics[width=0.92\linewidth]{img/modelos/matrices_confusion_test.pdf}
+            \caption{Matrices de confusión en test por red base y mapa.}
+            \label{fig:matrices}
+        \end{figure}
+
+        ResNet50 y EfficientNet-B7 empataron con la regla de elección, con un AUC OOF de 0,999 y una especificidad OOF de 1,000. Se eligió ResNet50 porque, con igual desempeño, es más liviana. Tiene 2,6 veces menos parámetros, usa imágenes de 224 en lugar de 600~píxeles, sus pesos ocupan 102 en lugar de 267~MB y calcula los vectores en 22 en lugar de 75~s. Por eso responde más rápido en la aplicación y es más barato de reentrenar.
+
+
+    \phantomsection
+    \subsection{Ajuste fino de ResNet50}
+
+        El ajuste fino no mejoró al modelo (última columna de la Tabla~\ref{tabla:auc_oof} y última fila de la Figura~\ref{fig:matrices}). La fusión bajó de 0,9986 a 0,9972 de AUC OOF y en test mantuvo la misma matriz. El axial subió de 0,9655 a 0,9838 y la paquimetría de 0,9331 a 0,9383, con dos detecciones más en test (de 19 a 21) y un falso positivo más (de 6 a 7). Hay tres explicaciones posibles. La primera es un efecto techo, porque con un AUC OOF cercano a 1 las diferencias caen dentro del ruido. La segunda es que quedan demasiados parámetros libres para unos 180 ojos. En 7 de los 20 entrenamientos (4 mapas por 5 rondas) la mejor época fue la primera, es decir, el punto de partida ya era casi óptimo. La tercera es que las probabilidades de los queratoconos bajaron, y el umbral de la fusión pasó de 0,641 a 0,317. Con todos los datos el ajuste fino podría rendir más, así que se volverá a evaluar.
+
+
+    \phantomsection
+    \subsection{Clasificadores clásicos}
+
+        La mejor combinación fue la regresión logística sobre los vectores concatenados de EfficientNet-B7, con un AUC OOF de 1,000. En test repitió la matriz de las fusiones (Tabla~\ref{tabla:ml_clasico}, ordenada por la regla de elección).
+
+        \begin{table}[!htbp] \centering \setstretch{1.1}
+        \begin{talltblr}[
+            caption = {Las cinco mejores combinaciones de vectores y clasificador clásico},
+            label = tabla:ml_clasico
+            ]{
+                colspec = {X[l,m] Q[l,m,2.45cm] Q[l,m,2.25cm] Q[c,m,1.4cm] Q[c,m,2.15cm] Q[c,m,2cm] Q[c,m,1.6cm]},
+                cells = {font=\small},
+                row{1} = {bg=gray!15, font=\small\bfseries, halign=c},
+                hlines, vlines,
+                rowsep = 1pt, colsep = 4pt
+            }
+
+            Clasificador & Vectores de & Entrada & AUC OOF $\uparrow$ & Especificidad OOF $\uparrow$ & Queratocono en test & Normales en test \\
+
+            Regresión logística & EfficientNet-B7 & Concatenación & 1,000 & 1,000 & 21/23 & 23/23 \\
+
+            Bosque aleatorio & MobileNetV2 & Concatenación & 0,999 & 1,000 & 23/23 & 23/23 \\
+
+            Regresión logística & ResNet50 & Concatenación & 0,999 & 1,000 & 21/23 & 23/23 \\
+
+            Regresión logística & EfficientNet-B7 & Curvatura axial & 0,999 & 0,988 & 23/23 & 23/23 \\
+
+            Bosque aleatorio & EfficientNet-B7 & Curvatura axial & 0,999 & 0,988 & 23/23 & 23/23 \\
+
+        \end{talltblr}
+        \end{table}
+
+        Los vectores de ImageNet, sin ajuste, ya separan las clases casi por completo con un clasificador lineal, así que en este subconjunto el problema está cerca del techo. Las diferencias entre los mejores, menores a 0,002 de AUC OOF, quedan dentro de la incertidumbre. Con 23 queratoconos en test, el IC 95\,\% de una sensibilidad de 21 sobre 23 va de 0,732 a 0,976. Por eso la ventaja de la regresión logística sobre EfficientNet-B7 no es concluyente, y queda como candidata para la corrida completa. Concatenar los vectores rindió levemente más que promediar probabilidades, lo que respalda una fusión aprendida. En el otro extremo, el MLP ocupó los seis últimos lugares, con un mínimo de 0,804. La paquimetría fue la entrada más débil en 18 de las 20 combinaciones de clasificador y fuente, y los vectores con ajuste fino no pasaron de 0,997.
+
+
+    \phantomsection
+    \subsection{Síntesis}
+
+
+        La Tabla~\ref{tabla:resumen_modelos} resume los modelos principales en el test de 23 ojos por clase. Ningún modelo tuvo falsos positivos, es decir, todos tuvieron una especificidad de 1,000. Los mapas superaron levemente al modelo clínico, con 21 frente a 20 queratoconos detectados. Eso respalda su uso, pero la diferencia es chica y justifica combinarlos. ResNet50 y EfficientNet-B7 empataron, y se eligió ResNet50 por ser más liviana. El ajuste fino no mejoró con esta cantidad de datos, y un clasificador lineal sobre los vectores congelados ya roza el techo. Por eso las diferencias entre los mejores modelos no son concluyentes. La paquimetría fue el mapa más débil y el único en el que Grad-CAM mostró atención fuera de la córnea.
+
+        \begin{table}[!htbp] \centering \setstretch{1.1}
+        \begin{talltblr}[
+            caption = {Resumen de los modelos principales en test},
+            label = tabla:resumen_modelos
+            ]{
+                colspec = {X[l,m] Q[c,m,1.3cm] Q[c,m,1.3cm] Q[c,m,3.4cm] Q[c,m,0.8cm] Q[c,m,0.8cm]},
+                cells = {font=\small},
+                row{1} = {bg=gray!15, font=\small\bfseries, halign=c},
+                row{4} = {font=\small\bfseries},
+                hlines, vlines,
+                rowsep = 1pt, colsep = 4pt
+            }
+
+            Modelo y entrada & AUC OOF $\uparrow$ & AUC test $\uparrow$ & Sensibilidad test $\uparrow$ (IC 95\,\%) & FN $\downarrow$ & FP $\downarrow$ \\
+
+            Regresión logística, 13 variables clínicas & 0,993 & 0,966 & 0,870 (0,679--0,955) & 3 & 0 \\
+
+            TL MobileNetV2, fusión de 4 mapas & 0,998 & 1,000 & 0,913 (0,732--0,976) & 2 & 0 \\
+
+            TL ResNet50, fusión de 4 mapas (elegido) & 0,999 & 1,000 & 0,913 (0,732--0,976) & 2 & 0 \\
+
+            TL EfficientNet-B7, fusión de 4 mapas & 0,999 & 1,000 & 0,913 (0,732--0,976) & 2 & 0 \\
+
+            FT ResNet50, fusión de 4 mapas & 0,997 & 1,000 & 0,913 (0,732--0,976) & 2 & 0 \\
+
+            Regresión logística, vectores de EfficientNet-B7 concatenados & 1,000 & 1,000 & 0,913 (0,732--0,976) & 2 & 0 \\
+
+        \end{talltblr}
+        \end{table}
+
+
+\phantomsection
+\section{Explicabilidad con Grad-CAM}
+
+    Cada fila de la Figura~\ref{fig:gradcam} muestra un mapa con su clase real y, sin ajuste fino (TL) y con él (\textit{fine-tuning}), el calor solo y superpuesto, con la clase predicha (\textit{pred}) y la probabilidad de queratocono, P(QC). En el ojo con queratocono de la Figura~\ref{fig:gradcam}a, el calor cae sobre la zona central más delgada (entre 411 y 429~µm), con una probabilidad de queratocono de 0,98 sin ajuste fino y de 0,89 con él. En el ojo normal (b), el calor cae en los bordes y las esquinas, fuera de la córnea. El modelo acierta, con probabilidades de 0,07 y 0,02, pero por un motivo sin relación con la córnea.
+
+        \begin{figure}[!htbp] \centering
+            \begin{subfigure}{\linewidth} \centering
+                \includegraphics[width=\linewidth]{img/modelos/gradcam_bueno.png}
+                \caption{Ojo con queratocono: el calor cae sobre la zona más delgada de la córnea.}
+            \end{subfigure}
+
+            \begin{subfigure}{\linewidth} \centering
+                \includegraphics[width=\linewidth]{img/modelos/gradcam_atajo.png}
+                \caption{Ojo normal: el calor cae en los bordes de la imagen, fuera de la córnea.}
+            \end{subfigure}
+            \caption{Grad-CAM sobre la paquimetría de dos ojos de test, sin y con ajuste fino.}
+            \label{fig:gradcam}
+        \end{figure}
+
+        Este comportamiento es minoritario. El calor se concentró fuera de la córnea en 2 de los 16 casos, ambos en paquimetría y en ojos normales, y en un tercero apareció una zona secundaria en el borde. En el resto cayó sobre la córnea y, en los queratoconos, sobre la zona deformada. Que los fallos se den en la paquimetría concuerda con que es el mapa más débil, y un ojo normal no tiene una lesión que marcar. Como salvedad, en la paquimetría los valores impresos coinciden con la zona central, así que no se descarta que el modelo los lea. Son fallos esperables en una etapa tan preliminar. Se espera reducirlos con todos los datos, más pruebas, un conjunto de validación local y el enmascarado de lo que queda fuera de la córnea.
+
+
+\phantomsection
+\section{Prototipo de la aplicación web}
+
+    La Figura~\ref{fig:web} muestra el prototipo de la aplicación web descrito en el capítulo Desarrollo, con los dos estudios de ejemplo. En la carga (Figura~\ref{fig:web}a) el usuario sube el PDF de cada ojo o elige los estudios de ejemplo. En el resultado (Figura~\ref{fig:web}b) la aplicación indica si el ojo es compatible con queratocono, junto con la probabilidad de la fusión de los cuatro mapas, el umbral de decisión y una sugerencia para el profesional. A la derecha presenta la reconstrucción tridimensional de la córnea, con el K~max, el ápice del cono, el punto más delgado y la clasificación ABCD de Belin. Por último, muestra los cuatro mapas del estudio con el mapa de calor de Grad-CAM superpuesto y la probabilidad de cada uno (Figura~\ref{fig:web}c). Un control regula la intensidad del calor, para poder ver el mapa original debajo.
+
+    \begin{figure}[!htbp] \centering
+        \begin{subfigure}{0.82\linewidth} \centering
+            \includegraphics[width=\linewidth]{img/web/web_carga.png}
+            \caption{Carga del estudio.}
+        \end{subfigure}
+
+        \vspace{0.2cm}
+        \begin{subfigure}{0.82\linewidth} \centering
+            \includegraphics[width=\linewidth]{img/web/web_resultado.png}
+            \caption{Resultado y reconstrucción tridimensional de la córnea.}
+        \end{subfigure}
+
+        \vspace{0.2cm}
+        \begin{subfigure}{0.82\linewidth} \centering
+            \includegraphics[width=\linewidth]{img/web/web_gradcam.png}
+            \caption{Mapas del estudio con Grad-CAM.}
+        \end{subfigure}
+        \caption{Prototipo de la aplicación web con un estudio de ejemplo.}
+        \label{fig:web}
+    \end{figure}
+
+    El prototipo cubre el flujo completo planteado para la aplicación, desde la carga del estudio hasta el informe con su explicación visual, que además se puede imprimir. Funciona en computadoras y en celulares.
+
+\phantomsection
+\section{Correspondencia entre objetivos y resultados}
+
+    La Tabla~\ref{tabla:objetivos_resultados} relaciona cada objetivo específico con lo obtenido e indica su estado, que puede ser alcanzado, en proceso o pendiente. Se agrega la obtención de datos locales, que no es un objetivo del PFI pero condiciona la validación del modelo.
+
+    \begingroup \setstretch{1.1}
+    \vspace{0.3cm}\noindent\begin{talltblr}[
+        caption = Correspondencia entre los objetivos específicos y los resultados,
+        label = tabla:objetivos_resultados
+        ]{
+            colspec = {Q[c,m,0.8cm] X[l,m] X[l,m] Q[c,m,2.2cm]},
+            cells = {font=\small},
+            row{1} = {bg=gray!15, font=\small\bfseries, halign=c},
+            hlines, vlines,
+            rowsep = 3pt, colsep = 5pt
+        }
+
+        N.º & Objetivo & Resultado & Estado \\
+
+        1 & Analizar un conjunto de datos público y multimodal con mapas corneales y variables clínicas. & CornOrb seleccionado y analizado, con la partición por paciente verificada y los datos a corregir identificados y tratados. & Alcanzado \\
+
+        2 & Construir un modelo de aprendizaje profundo multimodal que identifique el queratocono, priorizando la reducción de falsos negativos. & Rama de imágenes evaluada con tres redes base, ajuste fino y clasificadores clásicos. Fusión conjunta con las variables clínicas propuesta. & En proceso (finalización) \\
+
+        3 & Integrar herramientas de IA explicable con evidencia visual de las regiones determinantes. & Grad-CAM aplicado a los modelos e integrado en el prototipo web. Falta revisarlo con más ojos. & En proceso \\
+
+        4 & Implementar una aplicación web para cargar estudios, ejecutar el modelo y consultar el informe. & Prototipo con el flujo completo de carga, análisis e informe, y reconstrucción tridimensional. Falta integrar la versión final del modelo y desplegarlo en el servidor. & En proceso \\
+
+        --- & Obtener estudios locales para validar el modelo. & Nueve centros contactados y reunión con Roberto Albertazzi. La solicitud está en trámite legal. & En proceso \\
+
+    \end{talltblr}\par\vspace{0.3cm}
+    \endgroup
+
+\phantomsection
+\section{Alcance de los resultados}
+
+    Los resultados del modelo son muy altos, con un AUC cercano a 1 y sin falsos positivos en test. Hay que leerlos con cautela, porque varios factores pueden hacer que el desempeño real sea menor.
+
+    \begin{itemize}
+        \item \textbf{Tipo de casos.} CornOrb distingue solo entre ojos normales y con queratocono, sin etapas. El modelo con las variables clínicas ya alcanza un AUC OOF de 0,993, así que los dos grupos están muy separados y es probable que predominen los queratoconos ya manifiestos. Un desempeño alto con estos casos no demuestra que el modelo detecte los casos subclínicos, que son el objetivo del proyecto.
+
+        \item \textbf{Posibles atajos.} Los mapas axial y de paquimetría conservan los valores impresos, y Grad-CAM mostró calor fuera de la córnea en dos ojos normales. El modelo podría apoyarse en señales sin relación con la enfermedad, es decir, tener un sesgo que estos datos no permiten descartar.
+
+        \item \textbf{Tamaño de la muestra.} Las pruebas usan el 20\,\% de los pacientes. El test tiene 23 ojos con queratocono y 23 normales, así que la sensibilidad tiene un IC 95\,\% de 0,732 a 0,976 y la especificidad se mide con pocos ojos. Además, cada experimento se corrió una sola vez.
+
+        \item \textbf{Origen de los datos.} Todos los estudios son de un \Orbscan{} y de pacientes de Argelia. Todavía no se midió el desempeño con el \Pentacam{} de los centros locales ni con pacientes de la región, y por eso la validación con datos locales es necesaria para confirmar estos resultados.
+    \end{itemize}
+
+    Las partes pendientes de la etapa de finalización son repetir la comparación con todos los datos y con varias corridas, implementar la fusión conjunta con las variables clínicas, tapar los valores impresos y lo que queda fuera de la córnea y revisar Grad-CAM con más ojos. También falta informar el desempeño por sexo, como recomendó el EDA, y calibrar las probabilidades para que la confianza que muestra la aplicación refleje la probabilidad real de acierto. Después de esa etapa, el desempeño se medirá con los estudios locales cuando se obtengan.
