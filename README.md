@@ -7,3 +7,5 @@
 Si se traba mandarle a consola: latexmk -c
 
 ¿Sabías qué el nepotismo es la utilización de un cargo o poder para nombrar, contratar o favorecer a familiares o amigos en empleos o concesiones, sin tomar en cuenta sus méritos, capacidad o preparación profesional, sino su cercanía o lealtad personal?
+
+¿Pero todo esto es una sugerencia nomas no?

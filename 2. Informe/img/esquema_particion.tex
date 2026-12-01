@@ -18,8 +18,8 @@
   \draw[flecha] (cornorb) -- (subset);
 
   % Grilla de la validación cruzada: 5 rondas x 5 folds
-  \def\xg{5.6}  % abscisa del fold 1
-  \def\yg{1.1}  % ordenada de la ronda 1
+  \def\xg{5}  % abscisa del fold 1
+  \def\yg{0.75}  % ordenada de la ronda 1
   \foreach \f/\n in {1/45, 2/44, 3/46, 4/45, 5/45} {
     \node[rotulo] at ({\xg + (\f-1)*1.15}, {\yg + 0.62}) {Fold \f\\(\n{} ojos)};
   }
@@ -45,8 +45,8 @@
   \draw[flecha] (test) -- (informe);
 
   % Del subconjunto a cada partición
-  \draw[flecha] (subset.east) -- ++(0.35cm,0) |- ({\xg - 1.75}, {\yg - 2*0.52});
-  \draw[flecha] (subset.east) -- ++(0.35cm,0) |- (test.west);
+  \draw[flecha] (subset.east) -- ++(0.5cm,0) |- ({\xg - 1.75}, {\yg - 2*0.52});
+  \draw[flecha] (subset.east) -- ++(0.5cm,0) |- (test.west);
 
   % Nota de la evaluación balanceada
   \node[rotulo, anchor=north] at ($(test.south)!0.5!(informe.south)+(0,-0.15)$) {Evaluación balanceada: 172 ojos en el OOF (86 + 86) y 46 en test (23 + 23)};
