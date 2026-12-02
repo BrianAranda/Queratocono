@@ -1,11 +1,11 @@
 % Sección 2: resultados por fase, con evidencias y estado de cada uno
 
-\seccion{Resultados por fase}
+\seccion{Desarrollo}
 
 % ===============================================================
 % 5. Fase 1: selección del conjunto de datos
 % ===============================================================
-\begin{frame}{Fases y resultados}{Fase 1: conjunto de datos}
+\begin{frame}{Desarrollo}{Fase 1: conjunto de datos}
     % [c]: las dos columnas centradas en vertical entre sí.
     % Centrado horizontal: columnas 0,44 + 0,38 con 0,04 entre ellas = 0,86.
     % Sobra 0,14, así que se corre la mitad (0,07) y totalwidth = 0,07 + 0,86 = 0,93.
@@ -38,7 +38,7 @@
 % ===============================================================
 % 6. Fase 1: análisis exploratorio (composición y calidad)
 % ===============================================================
-\begin{frame}{Fases y resultados}{Fase 1: revisión de los datos}
+\begin{frame}{Desarrollo}{Fase 1: revisión de los datos}
     % Torta y texto más grandes, para ocupar el alto de la diapositiva.
     % Ancho: 0,58 + 0,38 = 0,96
     \begin{columns}[c, totalwidth=\textwidth]
@@ -86,7 +86,7 @@
 % ===============================================================
 % 7. Fase 1: qué dicen las variables clínicas
 % ===============================================================
-\begin{frame}{Fases y resultados}{Fase 1: qué dicen los datos clínicos}
+\begin{frame}{Desarrollo}{Fase 1: qué dicen los datos clínicos}
     \begin{columns}[T]
         \begin{column}{0.56\textwidth}
             \vspace{-0.25 cm}
@@ -112,7 +112,7 @@
 % ===============================================================
 % 8. Datos locales para la validación
 % ===============================================================
-\begin{frame}{Fases y resultados}{Datos locales}
+\begin{frame}{Desarrollo}{Datos locales}
     % Texto más ancho y bloques cerca: 0,56 + 0,03 + 0,34 = 0,93.
     % Sobra 0,07: se corre la mitad (0,035) y totalwidth queda con holgura en 0,98
     \begin{columns}[c, totalwidth=0.98\textwidth]
@@ -122,7 +122,7 @@
             \vspace{-0.5 cm}
             \begin{itemize}
                 \item Se contactaron 9 centros y profesionales de Misiones, Córdoba, Buenos Aires y Perú.
-                \item Se contactó, por medio del programador Gonzalo Pozzo, con el expresidente de la Sociedad Internacional de Queratocono Roberto Albertazzi. 
+                \item Se contactó, por medio del programador Sr. Gonzalo Pozzo, con el expresidente de la Sociedad Internacional de Queratocono Roberto Albertazzi. 
             \end{itemize}
         \end{column}
         \hspace{0.03\textwidth}
@@ -143,7 +143,7 @@
 % ===============================================================
 % 9. Fase 2: cómo funciona el modelo (diagrama de bloques)
 % ===============================================================
-\begin{frame}{Fases y resultados}{Fase 2: cómo funciona el modelo}
+\begin{frame}{Desarrollo}{Fase 2: cómo funciona el modelo}
     \begin{center}
         \begin{tikzpicture}[node distance=0.5cm and 0.55cm]
             \node[caja=1.9cm] (mapas) {\textbf{Mapas}};
@@ -170,14 +170,52 @@
 \end{frame}
 
 % ===============================================================
+% Desarrollo: arquitectura de la aplicación web
+% ===============================================================
+\begin{frame}{Desarrollo}{Fase 3: la aplicación web}
+    % Izquierda: flujo de uso (lo que ve el médico). Derecha: arquitectura (lo que
+    % pasa por detrás). 0,03 + 0,5 + 0,03 + 0,38 = 0,94
+    \begin{columns}[c, totalwidth=0.97\textwidth]
+        \hspace*{0.03\textwidth}
+        \begin{column}{0.5\textwidth}
+            \centering
+            {\small\bfseries Lo que hace el oftalmólogo}\par\vspace{0.2cm}
+            \begin{tikzpicture}[node distance=0.32cm]
+                \node[caja=4.6cm] (p1) {\textbf{1. Cargar}\\ \footnotesize sube el PDF del estudio, uno por ojo};
+                \node[caja=4.6cm, below=of p1] (p2) {\textbf{2. Analizar}\\ \footnotesize el modelo procesa los cuatro mapas y los datos clínicos};
+                \node[caja=4.6cm, draw=verde, below=of p2] (p3) {\textbf{3. Ver el informe}\\ \footnotesize resultado, mapa de calor y córnea en 3D};
+                \draw[flecha] (p1) -- (p2);
+                \draw[flecha] (p2) -- (p3);
+            \end{tikzpicture}
+        \end{column}
+        \hspace{0.03\textwidth}
+        \begin{column}{0.38\textwidth}
+            \centering
+            {\small\bfseries Lo que pasa por detrás}\par\vspace{0.2cm}
+            \begin{tikzpicture}[node distance=0.32cm]
+                \node[caja=3.6cm] (f) {\textbf{Página web}\\ \footnotesize React};
+                \node[caja=3.6cm, below=of f] (s) {\textbf{Servidor}\\ \footnotesize FastAPI, con usuarios por suscripción};
+                \node[caja=3.6cm, fill=azul!15, very thick, below=of s] (m) {\textbf{Modelo de IA}};
+                \draw[flecha, <->] (f) -- (s);
+                \draw[flecha, <->] (s) -- (m);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \enproceso{Objetivo 4}
+\end{frame}
+
+\seccion{Resultados}
+\tema{08}
+
+% ===============================================================
 % 10. Fase 2: primeros resultados del modelo de imágenes
 % ===============================================================
-\begin{frame}{Fases y resultados}{Fase 2: primeros resultados}
+\begin{frame}{Resultados}{Fase 2: primeros resultados}
     % Columnas juntas y centradas: 0,5 + 0,03 + 0,34 = 0,87.
     % Sobra 0,13: se corre la mitad (0,065) y totalwidth queda con holgura en 0,96
     \begin{columns}[c, totalwidth=0.96\textwidth]
         % \hspace*{0.065\textwidth}
-        \begin{column}{0.6\textwidth}
+        \begin{column}{0.58\textwidth}
             \small
             Se compararon tres \textbf{modelos base}, ya entrenados con millones de imágenes que se adaptan a los mapas corneales. En esta primera prueba, con el 20\,\% de los datos, ResNet50 y EfficientNet-B7 empataron y se eligió ResNet50. Todavía se siguen probando otras redes y estrategias.
             \vspace{0.2cm}
@@ -210,7 +248,7 @@
 % ===============================================================
 % 11. Fase 2: explicación visual con Grad-CAM
 % ===============================================================
-\begin{frame}{Fases y resultados}{Fase 2: dónde miró el modelo}
+\begin{frame}{Resultados}{Fase 2: dónde miró el modelo}
     % Columna de imágenes justa para la grilla (0,45) y texto pegado a ella:
     % 0,45 + 0,03 + 0,42 = 0,90. Se corre la mitad de lo que sobra (0,05)
     % y totalwidth queda con holgura en 0,97
@@ -243,39 +281,56 @@
 \end{frame}
 
 % ===============================================================
-% 11. Fase 3: la aplicación web
+% Resultados: dónde se equivoca el modelo (atajo en un ojo sano)
 % ===============================================================
-\begin{frame}{Fases y resultados}{Fase 3: la aplicación web}
-    \begin{center}
-        \begin{tikzpicture}[node distance=0.5cm and 0.65cm]
-            \node[caja=2.3cm] (med) {\textbf{Oftalmólogo}\\ \footnotesize desde el navegador};
-            \node[caja=2.8cm, right=of med] (front) {\textbf{Página web}\\ \footnotesize carga los estudios y muestra el informe};
-            \node[caja=2.8cm, right=of front] (back) {\textbf{Servidor}\\ \footnotesize recibe los estudios y ejecuta el modelo};
-            \node[caja=1.9cm, fill=azul!15, very thick, right=of back] (mod) {\textbf{Modelo de IA}};
-            % Nota debajo de la página web, sin recuadro
-            \node[below=0.15cm of front, font=\footnotesize, text=gray] {Modelo de suscripción};
-            \draw[flecha, <->] (med) -- (front);
-            \draw[flecha, <->] (front) -- (back);
-            \draw[flecha, <->] (back) -- (mod);
-        \end{tikzpicture}
-    \end{center}
-    \vspace{0.2cm}
-    % Abajo, dos columnas: el texto a la izquierda y el QR al HTML de Fabricio a la derecha
+\begin{frame}{Resultados}{Fase 2: dónde se equivoca el modelo}
+    % Mismo formato que la diapositiva anterior: mapa y calor superpuesto
     \begin{columns}[c, totalwidth=0.97\textwidth]
         \hspace*{0.05\textwidth}
-        \begin{column}{0.6\textwidth}
-            \begin{itemize}
-                \small
-                \item La página web se hace con React y el servidor con FastAPI.
-                \item Se desarrolla junto con el cierre del modelo.
-            \end{itemize}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \begin{tabular}{@{}c@{\hspace{0.15cm}}c@{}}
+                {\scriptsize Mapa de la córnea} & {\scriptsize Mapa de calor} \\
+                \includegraphics[width=0.48\linewidth]{gradcam/error_mapa.png} &
+                \includegraphics[width=0.48\linewidth]{gradcam/error_gc.png} \\
+            \end{tabular}\par
+            {\scriptsize\color{gray} Paquimetría de un ojo sano de prueba}
         \end{column}
         \hspace{0.03\textwidth}
-        \begin{column}{0.25\textwidth}
-            \centering
-            % Reemplazar el recuadro por el QR, por ejemplo:
-            \includegraphics[height=2.2cm]{img/qr_keralytix.png}\par {\scriptsize Escaneá para ver la página}
+        \begin{column}{0.42\textwidth}
+            \small
+            \begin{itemize}
+                \item El modelo lo dio como sano, que es correcto, pero el calor cae en los bordes y las esquinas, fuera de la córnea.
+                \item Pasó en 2 de 16 casos, siempre en la paquimetría y en ojos sanos.
+                \item No se descarta que el modelo lea los números impresos en el mapa.
+            \end{itemize}
         \end{column}
     \end{columns}
+    \idea{\small Un acierto no alcanza: hay que ver por qué acierta. Por eso se van a tapar\\los números impresos y lo que queda fuera de la córnea.}
+    \enproceso{Objetivo 3}
+\end{frame}
+
+% ===============================================================
+% Resultados: prototipo de la aplicación web, con el QR
+% ===============================================================
+\begin{frame}{Resultados}{Fase 3: prototipo de la aplicación web}
+    % Captura a la izquierda y QR grande a la derecha: 0,6 + 0,04 + 0,28 = 0,92
+    \begin{columns}[c, totalwidth=0.98\textwidth]
+        \hspace*{0.03\textwidth}
+        \begin{column}{0.6\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{web_resultado.png}\par
+            {\scriptsize\color{gray} Resultado de un estudio de ejemplo, con la córnea reconstruida en 3D}
+        \end{column}
+        \hspace{0.04\textwidth}
+        \begin{column}{0.28\textwidth}
+            \centering
+            \includegraphics[height=3.6cm]{qr_keralytix.png}\par\vspace{0.1cm}
+            {\small Escaneá para ver la página}
+        \end{column}
+    \end{columns}
+    \vspace{0.2cm}
+    {\small Recorre el flujo completo: carga del estudio, resultado con la probabilidad y el mapa de calor, y reconstrucción 3D de la córnea. Funciona en computadoras y celulares.}
     \enproceso{Objetivo 4}
 \end{frame}
+

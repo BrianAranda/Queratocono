@@ -8,6 +8,7 @@
 \definecolor{verde}{HTML}{3E8E5E}
 \definecolor{gris}{HTML}{F1F1F1}
 \definecolor{rojo}{HTML}{B03A2E}
+\definecolor{azulverde}{HTML}{2d9273}
 \definecolor{azulunam}{HTML}{336699}  % azul del logo de la UNaM, para la carátula
 
 \setbeamercolor{frametitle}{fg=azul}
@@ -121,3 +122,13 @@
 
 % Estilos de los diagramas TikZ
 \input{config/tikz}
+
+% Caja de una línea de trabajo (Próximos pasos): pelota con número, título y
+% una lista sobre fondo gris. #1 ancho, #2 número, #3 título, #4 ítems
+\newcommand{\linea}[4]{%
+    \begin{minipage}[t]{#1}
+        \pelota[0.5cm]{\scriptsize #2}\enspace{\small\bfseries #3}\par\vspace{0.1cm}
+        \setlength{\fboxsep}{5pt}%
+        \colorbox{gris}{\parbox[t][2.05cm][t]{\dimexpr\linewidth-10pt}{\footnotesize
+            \begin{itemize}\setlength{\itemsep}{1pt}#4\end{itemize}}}
+    \end{minipage}}

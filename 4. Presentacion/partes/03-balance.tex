@@ -7,15 +7,15 @@
 % 12. Seguimiento de objetivos
 % ===============================================================
 
-\tema{08}
+\tema{09}
 \begin{frame}{Seguimiento de objetivos}{Lo que nos propusimos y lo que logramos}
     \begin{tabla}{colspec = {Q[c,m,0.7cm] Q[l,m,4.3cm] X[l,m] Q[c,m,2.3cm]},
                   rows = {font=\footnotesize}, rowsep = 1pt}
         Obj. & Qué nos propusimos & Qué logramos & Estado \\
         1 & Analizar un conjunto de datos público & CornOrb seleccionado y revisado, con los datos a corregir identificados & \etiq{verde}{Alcanzado} \\
-        2 & Construir el modelo de IA & Primera prueba con los mapas: detecta el 91\,\% de los queratoconos sin falsos positivos. Se siguen probando redes y estrategias, y falta la fusión con los datos clínicos & \etiq{azul}{Finalizando} \\
-        3 & Integrar la explicación visual & Grad-CAM funcionando sobre los mapas. Falta mostrarlo en el informe & \etiq{verde}{Alcanzado} \\
-        4 & Desarrollar la aplicación web & Partes y herramientas definidas (React y FastAPI) & \etiq{azul}{En proceso} \\
+        2 & Construir el modelo de IA & Primera prueba con los mapas, que detecta el 91\,\% de los queratoconos sin falsos positivos. Falta la fusión con los datos clínicos & \etiq{azulverde}{Finalizando} \\
+        3 & Integrar la explicación visual & Grad-CAM en los mapas y en el prototipo. Falta corregir los casos en que mira fuera de la córnea & \etiq{azul}{En proceso} \\
+        4 & Desarrollar la aplicación web & Prototipo con el flujo completo, de la carga al informe & \etiq{azul}{En proceso} \\
         --- & Conseguir datos locales para validar & 9 centros contactados, charla con Roberto Albertazzi y modelo de convenio en trámite & \etiq{azul}{En proceso} \\
     \end{tabla}
 \end{frame}
@@ -26,7 +26,7 @@
 % Estudio financiero 1: precio, financiamiento y flujos de caja
 % (figuras exportadas del informe)
 % ===============================================================
-\tema{09}
+\tema{10}
 \begin{frame}{Estudio financiero}{Precio y flujo de caja}
     % Tres datos clave arriba, del mismo ancho
     \begin{center}
@@ -91,26 +91,23 @@
 % ===============================================================
 % 13. Próximos pasos
 % ===============================================================
-\tema{10}
+\tema{11}
 \begin{frame}{Próximos pasos}
-    % Dos cajas grises sin encabezado (la presentación es en diciembre, así que
-    % no se separan por mes): a la izquierda el modelo y a la derecha la web.
-    % Las dos tienen el mismo alto y "En paralelo" ocupa el ancho de ambas
-    \setlength{\fboxsep}{6pt}%
-    \noindent\colorbox{gris}{\parbox[t][3.75cm][t]{\dimexpr0.48\textwidth-12pt}{%
-        \begin{itemize}
-            \item Seguir probando redes y estrategias.
-            \item Combinar los mapas con los datos clínicos en un solo modelo.
-            \item Ajustarlo para detectar al menos el 95\,\% de los queratoconos.
-        \end{itemize}}}\hfill
-    \colorbox{gris}{\parbox[t][3.75cm][t]{\dimexpr0.48\textwidth-12pt}{%
-        \begin{itemize}
-            \item Culminar la aplicación web.
-            \item Validar la interconexión del modelo con la app.
-            \item Automatizar la generación del informe con el resultado y el mapa de calor.
-            \item Probar el prototipo completo.
-        \end{itemize}}}\par
-    \vspace{0.35cm}
-    \noindent\colorbox{gris}{\parbox{\dimexpr\textwidth-12pt}{%
-        \textbf{En paralelo:} avanzar con el convenio para conseguir los datos locales de validación.}}
+    % Cuatro líneas de trabajo en una grilla de 2 x 2, una caja por idea
+    \vspace{0.1cm}
+    \linea{0.485\textwidth}{1}{Modelo}{%
+        \item Repetir las pruebas con todos los datos.
+        \item Probar otras redes y estrategias.
+        \item Combinar los mapas con los datos clínicos.
+        \item Llegar al 95\,\% de detección.}\hfill
+    \linea{0.485\textwidth}{2}{Explicación visual}{%
+        \item Tapar los números impresos y lo que queda fuera de la córnea.
+        \item Revisar Grad-CAM con más ojos.}\par\vspace{0.25cm}
+    \linea{0.485\textwidth}{3}{Aplicación web}{%
+        \item Conectar el modelo final con la aplicación.
+        \item Generar el informe automáticamente.
+        \item Desplegarla en el servidor y probarla completa.}\hfill
+    \linea{0.485\textwidth}{4}{Datos locales}{%
+        \item Firmar el convenio con la FI-UNaM.
+        \item Validar el modelo con estudios de la región.}
 \end{frame}

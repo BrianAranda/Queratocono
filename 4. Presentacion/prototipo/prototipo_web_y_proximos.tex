@@ -1,0 +1,193 @@
+% LTeX: enabled=false
+% =====================================================================
+% PROTOTIPO DESCARTABLE - no forma parte de la presentación.
+% Pregunta: ¿cómo llenar "Desarrollo | Fase 3: la aplicación web", que
+% quedó vacía, y cómo agrupar "Próximos pasos" por línea de trabajo?
+% Tres variantes de cada una (Web A, B, C y Pasos A, B, C).
+% Compilar desde "4. Presentacion":
+%   pdflatex -output-directory=prototipo/build prototipo/prototipo_web_y_proximos.tex  (dos veces)
+% =====================================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+\input{config/packages}
+\input{config/formato}
+\input{config/datos}
+
+\newcommand{\variante}[1]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south east, fill=rojo, text=white, font=\tiny\bfseries, inner sep=2.5pt]
+            at ([xshift=-2pt, yshift=14pt]current page.south east) {PROTOTIPO · #1};
+    \end{tikzpicture}}
+
+% Caja de una línea de trabajo de los próximos pasos: título con pelota y lista
+\newcommand{\linea}[4]{% #1 ancho, #2 número, #3 título, #4 ítems
+    \begin{minipage}[t]{#1}
+        {\color{azul}\pelota[0.5cm]{\scriptsize #2}}\enspace{\small\bfseries #3}\par\vspace{0.1cm}
+        \setlength{\fboxsep}{5pt}%
+        \colorbox{gris}{\parbox[t][2.05cm][t]{\dimexpr\linewidth-10pt}{\footnotesize
+            \begin{itemize}\setlength{\itemsep}{1pt}#4\end{itemize}}}
+    \end{minipage}}
+
+\begin{document}
+
+% =====================================================================
+% WEB A: el diagrama arriba y abajo "qué hace cada parte y con qué se hace"
+% en una tabla de cuatro filas. Responde qué recibe, qué hace y qué usa cada bloque
+% =====================================================================
+\tema{07}
+\begin{frame}{Desarrollo}{Fase 3: la aplicación web}
+    \variante{Web A - diagrama y tabla de partes}
+    \begin{center}
+        \begin{tikzpicture}[node distance=0.5cm and 0.65cm]
+            \node[caja=2.3cm] (med) {\textbf{Oftalmólogo}\\ \footnotesize desde el navegador};
+            \node[caja=2.8cm, right=of med] (front) {\textbf{Página web}\\ \footnotesize carga los estudios y muestra el informe};
+            \node[caja=2.8cm, right=of front] (back) {\textbf{Servidor}\\ \footnotesize recibe los estudios y ejecuta el modelo};
+            \node[caja=1.9cm, fill=azul!15, very thick, right=of back] (mod) {\textbf{Modelo de IA}};
+            \draw[flecha, <->] (med) -- (front);
+            \draw[flecha, <->] (front) -- (back);
+            \draw[flecha, <->] (back) -- (mod);
+        \end{tikzpicture}
+    \end{center}
+    \vspace{0.1cm}
+    \begin{tabla}{colspec = {Q[l,m,2.6cm] X[l,m] Q[l,m,3.1cm]},
+                  cells = {font=\footnotesize}, row{1} = {font=\footnotesize\bfseries}, rowsep = 1.5pt}
+        Parte & Qué hace & Con qué se hace \\
+        Página web & Carga el PDF del estudio y muestra el informe con el mapa de calor y la córnea en 3D & React \\
+        Servidor & Recibe los estudios, ejecuta el modelo y devuelve el resultado & FastAPI \\
+        Usuarios & Controla quién accede, según el modelo de suscripción & Servidor \\
+        Despliegue & Publica la aplicación para las pruebas & Servidor virtual (VPS) \\
+    \end{tabla}
+    \enproceso{Objetivo 4}
+\end{frame}
+
+% =====================================================================
+% WEB B: dos columnas. A la izquierda el flujo de uso en tres pasos
+% (lo que ve el médico) y a la derecha la arquitectura en vertical
+% (lo que pasa por detrás). Une "qué hace la app" con "cómo está armada"
+% =====================================================================
+\begin{frame}{Desarrollo}{Fase 3: la aplicación web}
+    \variante{Web B - flujo de uso y arquitectura}
+    \begin{columns}[c, totalwidth=0.97\textwidth]
+        \hspace*{0.03\textwidth}
+        \begin{column}{0.5\textwidth}
+            \centering
+            {\small\bfseries Lo que hace el oftalmólogo}\par\vspace{0.2cm}
+            \begin{tikzpicture}[node distance=0.32cm]
+                \node[caja=4.6cm] (p1) {\textbf{1. Cargar}\\ \footnotesize sube el PDF del estudio, uno por ojo};
+                \node[caja=4.6cm, below=of p1] (p2) {\textbf{2. Analizar}\\ \footnotesize el modelo procesa los cuatro mapas y los datos clínicos};
+                \node[caja=4.6cm, draw=verde, below=of p2] (p3) {\textbf{3. Ver el informe}\\ \footnotesize resultado, mapa de calor y córnea en 3D};
+                \draw[flecha] (p1) -- (p2);
+                \draw[flecha] (p2) -- (p3);
+            \end{tikzpicture}
+        \end{column}
+        \hspace{0.03\textwidth}
+        \begin{column}{0.38\textwidth}
+            \centering
+            {\small\bfseries Lo que pasa por detrás}\par\vspace{0.2cm}
+            \begin{tikzpicture}[node distance=0.32cm]
+                \node[caja=3.6cm] (f) {\textbf{Página web}\\ \footnotesize React};
+                \node[caja=3.6cm, below=of f] (s) {\textbf{Servidor}\\ \footnotesize FastAPI, con usuarios por suscripción};
+                \node[caja=3.6cm, fill=azul!15, very thick, below=of s] (m) {\textbf{Modelo de IA}};
+                \draw[flecha, <->] (f) -- (s);
+                \draw[flecha, <->] (s) -- (m);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \enproceso{Objetivo 4}
+\end{frame}
+
+% =====================================================================
+% WEB C: el diagrama más grande, con la herramienta de cada bloque debajo,
+% y una caja de idea que explica la relación entre el prototipo y la
+% versión final (que se ve en Resultados)
+% =====================================================================
+\begin{frame}{Desarrollo}{Fase 3: la aplicación web}
+    \variante{Web C - diagrama con herramientas e idea}
+    \vspace{0.3cm}
+    \begin{center}
+        \begin{tikzpicture}[node distance=0.5cm and 0.7cm,
+                herr/.style={font=\scriptsize, text=gray, below=0.12cm}]
+            \node[caja=2.4cm] (med) {\textbf{Oftalmólogo}\\ \footnotesize desde el navegador, en computadora o celular};
+            \node[caja=2.9cm, right=of med] (front) {\textbf{Página web}\\ \footnotesize carga los estudios y muestra el informe};
+            \node[caja=2.9cm, right=of front] (back) {\textbf{Servidor}\\ \footnotesize recibe los estudios, ejecuta el modelo y gestiona los usuarios};
+            \node[caja=2.2cm, fill=azul!15, very thick, right=of back] (mod) {\textbf{Modelo de IA}\\ \footnotesize mapas y datos clínicos};
+            \node[herr] at (front.south) {React};
+            \node[herr] at (back.south) {FastAPI, en un servidor virtual};
+            \node[herr] at (mod.south) {PyTorch};
+            \draw[flecha, <->] (med) -- (front);
+            \draw[flecha, <->] (front) -- (back);
+            \draw[flecha, <->] (back) -- (mod);
+        \end{tikzpicture}
+    \end{center}
+    \vspace{0.3cm}
+    \idea{\small Primero se armó un prototipo de la interfaz para validar el diseño y el flujo de uso\\(se ve en Resultados). La versión final se construye con estas herramientas.}
+    \enproceso{Objetivo 4}
+\end{frame}
+
+% =====================================================================
+% PASOS A: cuatro líneas de trabajo en una grilla de 2 x 2, cada una con
+% su recuadro y un título. Agrupa por idea, sin orden entre ellas
+% =====================================================================
+\tema{11}
+\begin{frame}{Próximos pasos}
+    \variante{Pasos A - grilla de cuatro líneas}
+    \vspace{0.1cm}
+    \linea{0.485\textwidth}{1}{Modelo}{%
+        \item Repetir las pruebas con todos los datos.
+        \item Probar otras redes y estrategias.
+        \item Combinar los mapas con los datos clínicos.
+        \item Llegar al 95\,\% de detección.}\hfill
+    \linea{0.485\textwidth}{2}{Explicación visual}{%
+        \item Tapar los números impresos y lo que queda fuera de la córnea.
+        \item Revisar Grad-CAM con más ojos.}\par\vspace{0.25cm}
+    \linea{0.485\textwidth}{3}{Aplicación web}{%
+        \item Conectar el modelo final con la aplicación.
+        \item Generar el informe automáticamente.
+        \item Desplegarla en el servidor y probarla completa.}\hfill
+    \linea{0.485\textwidth}{4}{Datos locales}{%
+        \item Firmar el convenio con la FI-UNaM.
+        \item Validar el modelo con estudios de la región.}
+\end{frame}
+
+% =====================================================================
+% PASOS B: las mismas líneas como un camino con flechas, porque una
+% depende de la otra (el modelo final alimenta a la web), y los datos
+% locales en una franja de "en paralelo" debajo
+% =====================================================================
+\begin{frame}{Próximos pasos}
+    \variante{Pasos B - camino con dependencias}
+    \vspace{0.2cm}
+    \begin{center}
+        \begin{tikzpicture}[node distance=0.55cm,
+                paso/.style={caja=3.1cm, align=left, font=\scriptsize, minimum height=2.5cm}]
+            \node[paso] (m) {\textbf{\small Modelo}\\[2pt] Todos los datos\\ Otras redes y estrategias\\ Fusión con los datos clínicos\\ 95\,\% de detección};
+            \node[paso, right=of m] (e) {\textbf{\small Explicación visual}\\[2pt] Tapar números impresos\\ y lo que queda fuera\\ de la córnea\\ Grad-CAM con más ojos};
+            \node[paso, right=of e] (w) {\textbf{\small Aplicación web}\\[2pt] Conectar el modelo final\\ Informe automático\\ Desplegar en el servidor\\ Probarla completa};
+            \node[paso, draw=verde, right=of w, minimum height=2.5cm, caja=2.2cm] (fin) {\textbf{\small Prototipo de punta a punta}};
+            \draw[flecha] (m) -- (e);
+            \draw[flecha] (e) -- (w);
+            \draw[flecha] (w) -- (fin);
+            \node[draw=gray!60, fill=gris, font=\scriptsize, inner sep=5pt, text width=12.4cm, align=center,
+                  below=0.45cm of e.south, anchor=north, xshift=1.2cm]
+                {\textbf{En paralelo, datos locales:} firmar el convenio con la FI-UNaM y validar el modelo con estudios de la región};
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% =====================================================================
+% PASOS C: una tabla que ata cada línea al objetivo que completa, así
+% conecta directo con la diapositiva de Seguimiento de objetivos
+% =====================================================================
+\begin{frame}{Próximos pasos}
+    \variante{Pasos C - tabla por objetivo}
+    \vspace{0.2cm}
+    \begin{tabla}{colspec = {Q[l,m,2.9cm] X[l,m] Q[c,m,2.1cm]},
+                  cells = {font=\footnotesize}, row{1} = {font=\footnotesize\bfseries}, rowsep = 2.5pt}
+        Línea & Qué falta & Completa \\
+        Modelo & Repetir las pruebas con todos los datos, probar otras redes, combinar los mapas con los datos clínicos y llegar al 95\,\% de detección & Objetivo 2 \\
+        Explicación visual & Tapar los números impresos y lo que queda fuera de la córnea, y revisar Grad-CAM con más ojos & Objetivo 3 \\
+        Aplicación web & Conectar el modelo final, generar el informe automáticamente, desplegarla en el servidor y probarla completa & Objetivo 4 \\
+        Datos locales & Firmar el convenio con la FI-UNaM y validar el modelo con estudios de la región & Validación \\
+    \end{tabla}
+\end{frame}
+
+\end{document}

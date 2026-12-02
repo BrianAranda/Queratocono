@@ -1,7 +1,7 @@
 <!-- LTeX: enabled=false -->
 # Guion de la presentación del proyecto
 
-La presentación dura 40 minutos y no tiene límite de diapositivas. Este guion está pensado para unos 35 minutos de exposición. Así quedan unos 5 minutos de margen para los cambios de diapositiva, mostrar el QR y alguna pregunta durante la exposición. Uno de los docentes no es técnico, por eso cada término técnico se explica en una frase la primera vez que aparece.
+La presentación dura 40 minutos y no tiene límite de diapositivas. Este guion está pensado para unos 38 minutos de exposición. Así quedan unos 2 minutos de margen para los cambios de diapositiva, mostrar el QR y alguna pregunta durante la exposición. Uno de los docentes no es técnico, por eso cada término técnico se explica en una frase la primera vez que aparece.
 
 ## Tiempos
 
@@ -16,22 +16,24 @@ La presentación dura 40 minutos y no tiene límite de diapositivas. Este guion 
 | 7 | Justificación | 2:15 | Brian |
 | 8 | Marco teórico | 2:30 | Fabricio |
 | 9 | Metodología | 1:45 | Fabricio |
-| 10 | Fases del proyecto y estado actual | 1:00 | Brian |
-| 11 | Fase 1: selección del conjunto de datos | 1:15 | Brian |
-| 12 | Fase 1: revisión de los datos | 1:30 | Brian |
-| 13 | Fase 1: qué dicen los datos clínicos | 1:15 | Fabricio |
-| 14 | Datos locales para la validación | 1:45 | Brian |
-| 15 | Fase 2: cómo funciona el modelo | 1:45 | Fabricio |
-| 16 | Fase 2: primeros resultados | 1:45 | Fabricio |
-| 17 | Fase 2: el modelo muestra dónde miró | 1:30 | Fabricio |
-| 18 | Fase 3: la aplicación web | 1:30 | Fabricio |
-| 19 | Lo que nos propusimos y lo que logramos | 1:30 | Brian |
-| 20 | Estudio financiero: precio y flujo de caja | 2:00 | Brian |
-| 21 | Estudio financiero: rentabilidad | 2:15 | Brian |
-| 22 | Próximos pasos | 1:15 | Fabricio |
-| 23 | Preguntas | 0:15 | Fabricio |
-| 24 | Agradecimientos | 0:30 | Fabricio |
-| | **Total** | **35:15** | |
+| 10 | Desarrollo: estado actual de las fases | 1:00 | Brian |
+| 11 | Desarrollo: Fase 1, conjunto de datos | 1:15 | Brian |
+| 12 | Desarrollo: Fase 1, revisión de los datos | 1:30 | Brian |
+| 13 | Desarrollo: Fase 1, qué dicen los datos clínicos | 1:15 | Fabricio |
+| 14 | Desarrollo: datos locales | 1:45 | Brian |
+| 15 | Desarrollo: Fase 2, cómo funciona el modelo | 1:45 | Fabricio |
+| 16 | Desarrollo: Fase 3, la aplicación web | 1:15 | Fabricio |
+| 17 | Resultados: primeros resultados | 1:45 | Fabricio |
+| 18 | Resultados: dónde miró el modelo | 1:30 | Fabricio |
+| 19 | Resultados: dónde se equivoca el modelo | 1:15 | Fabricio |
+| 20 | Resultados: prototipo de la aplicación web | 1:15 | Fabricio |
+| 21 | Seguimiento de objetivos | 1:30 | Brian |
+| 22 | Estudio financiero: precio y flujo de caja | 2:00 | Brian |
+| 23 | Estudio financiero: rentabilidad | 2:15 | Brian |
+| 24 | Próximos pasos | 1:30 | Fabricio |
+| 25 | Preguntas | 0:15 | Fabricio |
+| 26 | Agradecimientos | 0:30 | Fabricio |
+| | **Total** | **37:45** | |
 
 El reparto es una sugerencia y deja unos 17 minutos y medio a cada uno. Brian presenta el problema, la justificación, los datos y el estudio financiero. Fabricio presenta el marco teórico, la metodología, el modelo y la aplicación web, que es lo que desarrolla. El bloque largo de Fabricio empieza en la diapositiva 15, justo donde arranca la fase 2.
 
@@ -107,13 +109,13 @@ Primero se entiende el problema y los datos. Después se preparan los datos, se 
 
 Las llaves de abajo muestran cómo se reparten las etapas en las tres fases del proyecto. El PFI va de agosto a diciembre de 2026, con enero de 2027 como reserva por si hay retrasos. Después del PFI siguen dos fases más para llegar al producto, la validación clínica y la certificación y el lanzamiento.
 
-## 10. Fases del proyecto y estado actual (1:00)
+## 10. Desarrollo: estado actual de las fases (1:00)
 
-Acá se ven las tres fases en el calendario. La primera, de comprensión y selección de datos, se hizo en agosto y cubre el objetivo 1. La segunda es el modelado, de septiembre a noviembre, y cubre los objetivos 2 y 3. La tercera es la aplicación web, que se superpone con el final del modelado y va de noviembre a diciembre.
+Empezamos con el desarrollo. Acá se ven las tres fases en el calendario. La primera, de comprensión y selección de datos, se hizo en agosto y cubre el objetivo 1. La segunda es el modelado, de septiembre a noviembre, y cubre los objetivos 2 y 3. La tercera es la aplicación web, que se superpone con el final del modelado y va de noviembre a diciembre.
 
 La línea roja marca dónde estamos hoy, a comienzos de diciembre. La primera fase está terminada, estamos cerrando la segunda y la tercera, la aplicación web, ya está en curso.
 
-## 11. Fase 1: selección del conjunto de datos (1:15)
+## 11. Desarrollo: Fase 1, conjunto de datos (1:15)
 
 Arrancamos con la primera fase. Elegimos CornOrb, un conjunto de datos público con 1.454 registros de ojos de 744 pacientes y 5.628 imágenes de mapas corneales.
 
@@ -121,7 +123,7 @@ Lo elegimos porque cada ojo trae sus cuatro mapas y sus datos clínicos juntos, 
 
 Con esto damos por alcanzado el objetivo 1.
 
-## 12. Fase 1: revisión de los datos (1:30)
+## 12. Desarrollo: Fase 1, revisión de los datos (1:30)
 
 Antes de entrenar revisamos los datos. Este análisis se llama exploratorio. El gráfico muestra que el 61 % de los registros son ojos normales y el 39 % ojos con queratocono. Hay más casos normales, pero la diferencia no es extrema.
 
@@ -129,7 +131,7 @@ Lo positivo es que no faltan datos ni imágenes y que los ojos de un mismo pacie
 
 También encontramos cosas para corregir. Hay 46 ojos medidos más de una vez y un código de paciente mal escrito.
 
-## 13. Fase 1: qué dicen los datos clínicos (1:15)
+## 13. Desarrollo: Fase 1, qué dicen los datos clínicos (1:15)
 
 Después medimos cuánto se relaciona cada dato clínico con el diagnóstico. Cuanto más larga es la barra, más se relaciona.
 
@@ -137,15 +139,15 @@ Los ojos con queratocono tienen una córnea más curva, de 53 dioptrías frente 
 
 Estos datos ya separan bastante los dos grupos. Por eso el modelo los combina con las imágenes en vez de usar solo una de las dos cosas.
 
-## 14. Datos locales para la validación (1:45)
+## 14. Desarrollo: datos locales (1:45)
 
 CornOrb viene de pacientes de Argelia. Para comprobar que KERALYTIX funciona con pacientes de nuestra región, necesitamos estudios locales.
 
-Contactamos nueve centros y profesionales de Misiones, Córdoba, Buenos Aires y Perú. Además, por medio del programador Gonzalo Pozzo, llegamos a Roberto Albertazzi, expresidente de la Sociedad Internacional de Queratocono. Tuvimos una charla con él sobre la posibilidad de conseguir estudios para validar el modelo.
+Contactamos nueve centros y profesionales de Misiones, Córdoba, Buenos Aires y Perú. Además, por medio del programador, el señor Gonzalo Pozzo, llegamos a Roberto Albertazzi, expresidente de la Sociedad Internacional de Queratocono. Tuvimos una charla con él sobre la posibilidad de conseguir estudios para validar el modelo.
 
 Hoy estamos en el trámite del convenio legal con la Facultad de Ingeniería. Ya tenemos el modelo del convenio. Define cómo se entregan los estudios, que tienen que llegar anonimizados, es decir, sin datos que permitan identificar al paciente, y cómo se borran al terminar el trabajo. Firmado el convenio, el paso siguiente es recibir esos estudios. Por eso este punto figura en proceso.
 
-## 15. Fase 2: cómo funciona el modelo (1:45)
+## 15. Desarrollo: Fase 2, cómo funciona el modelo (1:45)
 
 *(Cambio de orador.)*
 
@@ -155,15 +157,21 @@ La rama de imágenes recibe los mapas y aprende a reconocer las formas que apare
 
 Arriba está Grad-CAM, la técnica que genera el mapa de calor. Mira la rama de imágenes y marca qué zonas pesaron más en el resultado.
 
-## 16. Fase 2: primeros resultados (1:45)
+## 16. Desarrollo: Fase 3, la aplicación web (1:15)
 
-Para la rama de imágenes comparamos tres redes base. Son modelos que ya fueron entrenados con millones de imágenes y que se adaptan a los mapas corneales, así no hay que entrenar todo desde cero. En esta primera prueba, con el 20 % de los datos, ResNet50 y EfficientNet-B7 empataron, y elegimos ResNet50 por ser más liviana. Todavía seguimos probando otras redes y estrategias.
+La tercera fase es la aplicación web. A la izquierda está lo que hace el oftalmólogo, en tres pasos. Primero carga el PDF del estudio, uno por ojo. Después el modelo analiza los cuatro mapas y los datos clínicos. Por último ve el informe, con el resultado, el mapa de calor y la córnea reconstruida en 3D.
+
+A la derecha está lo que pasa por detrás. La página web se hace con React. Se comunica con un servidor hecho con FastAPI, que recibe los estudios, ejecuta el modelo y controla qué usuarios pueden entrar según su suscripción. Esta fase se desarrolla junto con el cierre del modelo.
+
+## 17. Resultados: primeros resultados (1:45)
+
+Pasamos a los resultados. Para la rama de imágenes comparamos tres redes base. Son modelos que ya fueron entrenados con millones de imágenes y que se adaptan a los mapas corneales, así no hay que entrenar todo desde cero. En esta primera prueba, con el 20 % de los datos, ResNet50 y EfficientNet-B7 empataron, y elegimos ResNet50 por ser más liviana. Todavía seguimos probando otras redes y estrategias.
 
 La prueba se hizo con 46 ojos que el modelo nunca vio durante el entrenamiento, 23 sanos y 23 con queratocono. Detectó 21 de los 23 ojos con queratocono, un 91 %, y no dio ninguna falsa alarma en los 23 ojos sanos.
 
 Un modelo que usa solo los datos clínicos da resultados parecidos. Por eso el paso que sigue es combinar las dos cosas en un solo modelo.
 
-## 17. Fase 2: el modelo muestra dónde miró (1:30)
+## 18. Resultados: dónde miró el modelo (1:30)
 
 Esta es la evidencia del objetivo 3. A la izquierda está el mapa de la cara posterior de la córnea y a la derecha el mapa de calor que genera Grad-CAM, para dos ojos de prueba.
 
@@ -171,23 +179,29 @@ En el ojo con queratocono, el calor cae sobre la zona deformada, y el modelo lo 
 
 Esto le permite al oftalmólogo comprobar en qué se basó cada resultado, en vez de recibir solo una respuesta sin explicación.
 
-## 18. Fase 3: la aplicación web (1:30)
+## 19. Resultados: dónde se equivoca el modelo (1:15)
 
-La tercera fase es la aplicación web. El oftalmólogo entra desde el navegador a la página, carga los estudios y ve el informe. La página se comunica con un servidor, que recibe los estudios y ejecuta el modelo. El acceso funciona con un modelo de suscripción.
+Grad-CAM también sirve para encontrar errores. Este es el mapa de espesor de un ojo sano. El modelo lo clasificó bien, como sano, pero el calor cae en los bordes y en las esquinas, fuera de la córnea. Es decir, acertó por un motivo que no tiene que ver con la enfermedad.
 
-La página se hace con React y el servidor con FastAPI, dos herramientas muy usadas para este tipo de sistemas. Esta fase se desarrolla junto con el cierre del modelo.
+Pasó en 2 de los 16 casos que revisamos, siempre en este mapa y en ojos sanos. Además, este mapa tiene números impresos sobre la córnea, y no descartamos que el modelo los esté leyendo.
 
-Con el código QR pueden ver una demostración de la página con estudios de prueba.
+Por eso un acierto no alcanza, hay que ver por qué acierta. Para corregirlo vamos a tapar los números impresos y todo lo que queda fuera de la córnea. Por eso el objetivo 3 sigue en proceso.
 
-## 19. Lo que nos propusimos y lo que logramos (1:30)
+## 20. Resultados: prototipo de la aplicación web (1:15)
+
+Este es el prototipo de la aplicación. Recorre el flujo completo. Se carga el estudio y la página muestra el resultado, con la probabilidad de queratocono, el mapa de calor y una reconstrucción en 3D de la córnea. Funciona en computadoras y en celulares.
+
+Con el código QR pueden abrir la página en el celular y probarla con los estudios de ejemplo.
+
+## 21. Seguimiento de objetivos (1:30)
 
 *(Cambio de orador.)*
 
 Esta tabla resume cada objetivo con lo que logramos y su estado.
 
-El objetivo 1, analizar el conjunto de datos, está alcanzado. El objetivo 2, el modelo, está en proceso. Tenemos una primera prueba con los mapas que detecta el 91 % de los queratoconos sin falsas alarmas, seguimos probando redes y estrategias y falta la fusión con los datos clínicos. El objetivo 3, la explicación visual, también está en proceso, porque Grad-CAM ya funciona pero falta mostrarlo en el informe. El objetivo 4, la aplicación web, también está en proceso, con las herramientas ya definidas. Y la validación con datos locales está en proceso, con el convenio en trámite.
+El objetivo 1, analizar el conjunto de datos, está alcanzado. El objetivo 2, el modelo, está en proceso. Tenemos una primera prueba con los mapas que detecta el 91 % de los queratoconos sin falsas alarmas, y falta la fusión con los datos clínicos. El objetivo 3, la explicación visual, también está en proceso, porque Grad-CAM ya funciona en los mapas y en el prototipo, pero falta corregir los casos en que mira fuera de la córnea. El objetivo 4, la aplicación web, también está en proceso, con un prototipo que recorre el flujo completo, de la carga al informe. Y la validación con datos locales está en proceso, con el convenio en trámite.
 
-## 20. Estudio financiero: precio y flujo de caja (2:00)
+## 22. Estudio financiero: precio y flujo de caja (2:00)
 
 Ahora pasamos al estudio financiero. Analizamos si KERALYTIX puede sostenerse como producto en los primeros seis años.
 
@@ -195,7 +209,7 @@ Arriba están los tres datos clave. El precio es de 180.000 pesos por mes por su
 
 Los gráficos muestran el flujo de caja, que es el dinero que entra y sale. A la izquierda está el primer año, mes a mes. El mes 1 concentra el ingreso de los créditos y la mayor compra, y el saldo, que es la línea negra, baja durante todo el año porque todavía no hay ventas. A la derecha están los seis años. El año 2 es el más exigente, porque dos suscriptores cubren los costos pero no las cuotas. El aporte propio está calculado para que la caja no quede negativa en ningún mes. Desde el año 3 el flujo neto es positivo.
 
-## 21. Estudio financiero: rentabilidad (2:15)
+## 23. Estudio financiero: rentabilidad (2:15)
 
 Para saber si el proyecto conviene usamos tres indicadores.
 
@@ -209,23 +223,29 @@ A la derecha está el análisis de sensibilidad, que cambia un dato por vez. Si 
 
 En conclusión, KERALYTIX es atractivo para el inversionista, porque la TIR supera a la TREMA y el VAN es positivo. El riesgo principal está en conseguir suscriptores y en cumplir los plazos.
 
-## 22. Próximos pasos (1:15)
+## 24. Próximos pasos (1:30)
 
 *(Cambio de orador.)*
 
-Lo que falta se divide en dos partes. A la izquierda está el modelo. Vamos a seguir probando redes y estrategias, combinar los mapas con los datos clínicos en un solo modelo y ajustarlo para detectar al menos el 95 % de los queratoconos.
+Lo que falta lo agrupamos en cuatro líneas de trabajo.
 
-A la derecha está la aplicación. Vamos a desarrollar la web, conectarla con el modelo, generar el informe con el resultado y el mapa de calor y dejar el prototipo funcionando de punta a punta. En paralelo seguimos con el convenio para conseguir los datos locales.
+La primera es el modelo. Vamos a repetir las pruebas con todos los datos, probar otras redes y estrategias, combinar los mapas con los datos clínicos en un solo modelo y llegar a detectar al menos el 95 % de los queratoconos.
 
-## 23. Preguntas (0:15)
+La segunda es la explicación visual. Para corregir lo que vimos antes, vamos a tapar los números impresos y lo que queda fuera de la córnea, y a revisar Grad-CAM con más ojos.
+
+La tercera es la aplicación web. Vamos a conectar el modelo final con la aplicación, generar el informe de forma automática, desplegarla en el servidor y probarla completa.
+
+La cuarta son los datos locales. Vamos a firmar el convenio con la Facultad de Ingeniería y validar el modelo con estudios de pacientes de la región.
+
+## 25. Preguntas (0:15)
 
 Esto es todo lo que teníamos para contarles. ¿Tienen alguna pregunta?
 
-## 24. Agradecimientos (0:30)
+## 26. Agradecimientos (0:30)
 
 *(Después de las preguntas.)*
 
-Queremos agradecer al equipo docente, a nuestro tutor, el ingeniero Matías Krujoski, y a quienes colaboraron con el proyecto, Gonzalo Pozzo y el doctor Roberto Albertazzi. Muchas gracias.
+Queremos agradecer al equipo docente, a nuestro tutor, el ingeniero Matías Krujoski, y a quienes colaboraron con el proyecto, el señor Gonzalo Pozzo y el doctor Roberto Albertazzi. Muchas gracias.
 
 ## Preguntas probables
 
